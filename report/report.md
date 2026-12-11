@@ -184,7 +184,7 @@ python scripts/run_scenarios.py --repeats 5
 python scripts/evaluate_nlu.py --backends rule,hybrid,openai
 ```
 
-The brief asks for development and testing on BITS Prayogshala. It was not available when we produced the final evidence, so the commands below were run on a team member's laptop (macOS, Python 3.9, Ollama with qwen2.5:3b). The terminal images are rendered from the commands' real output, with the typed inputs shown after each `you>` prompt.
+The brief asks for development and testing on BITS Prayogshala. It was not available when we produced the final evidence, so the commands below were run on a team member's laptop (macOS, Python 3.9, Ollama with qwen2.5:3b). The terminal images are rendered from the commands' real output, with the typed inputs shown after each `you>` prompt. Kanakala Vighnesh's segment of the video (02:07 to 05:34) runs the repository tests and the scenario runner in JupyterLab on BITS Prayogshala. Kanakala Vighnesh's segment of the video (02:07 to 05:34) runs the repository tests and the scenario runner in JupyterLab on BITS Prayogshala.
 
 [[screenshot:startup.png|Application startup on a team member's laptop (`python -m hydrotrace --seed`, hybrid parser with qwen2.5:3b)]]
 
@@ -303,6 +303,28 @@ Following the Group 52 brief, Phase II will add simulated sensor feeds (pH, EC a
 [[table:contributions]]
 
 Each member's files, functions, design choices, challenge and resolution are described in `CONTRIBUTIONS.md` in the repository. The fourth registered member, Pradhumn Singh, did not take part in the assignment; the business rules and tools originally allocated to him were taken over by Kothalanka Suketh, and the scenario runner by Kanakala Vighnesh.
+
+### Individual contribution declaration
+
+We declare that the identified contributions are accurate, code and evaluation evidence are authentic, AI assistance is disclosed, and every member can explain and reproduce their own work.
+
+| Member | Registration no. | Owned source files / tasks | Commit IDs / evidence | Signature / date |
+|---|---|---|---|---|
+| Kothalanka Suketh | 2025aa05204 | `nlu/`, `responder.py`, `rules.py`, `tools.py`, `config.py`, `scripts/evaluate_nlu.py`, `data/eval/`, NLU and rules tests | 6171748, 170649b, 66a7427, 217fa8b, 5358b79 (PR #1); video 05:34-11:26 | Kothalanka Suketh, 11 December 2026 |
+| Kanakala Vighnesh | 2025ab05037 | `db.py`, `repository.py`, `seed.py`, `scripts/run_scenarios.py`, `data/scenarios/`, CI, repository tests | 724ee80, 51db035, d581bd5, e69a71f, 01f833d, 4e7c9c7, c25d5b8; video 02:07-05:34 | |
+| Mohammed Ateequddin (coordinator) | 2025ab05144 | `dialogue.py`, `app.py`, `cli.py`, `scripts/build_report.py`, report, evidence, dialogue tests | 6ece34a, 412525b, 44b2827, d28e727, 4e4f0ee, 5067c25; video 00:00-02:07, 11:26-15:06 | |
+| Pradhumn Singh | - | No contribution received | - | - |
+
+### Individual contribution declaration
+
+We declare that the identified contributions are accurate, code and evaluation evidence are authentic, AI assistance is disclosed, and every member can explain and reproduce their own work. Each member below has confirmed this declaration.
+
+| Member | Registration no. | Owned source files / tasks | Commit IDs / evidence | Signature / date |
+|---|---|---|---|---|
+| Kothalanka Suketh | 2025aa05204 | `nlu/`, `responder.py`, `rules.py`, `tools.py`, `config.py`, `scripts/evaluate_nlu.py`, `data/eval/`, NLU and rules tests | 6171748, 170649b, 66a7427, 217fa8b, 5358b79 (PR #1); video 05:34-11:26 | Kothalanka Suketh, 11 December 2026 |
+| Kanakala Vighnesh | 2025ab05037 | `db.py`, `repository.py`, `seed.py`, `scripts/run_scenarios.py`, `data/scenarios/`, CI, repository tests | 724ee80, 51db035, d581bd5, e69a71f, 01f833d, 4e7c9c7, c25d5b8; video 02:07-05:34 | Kanakala Vighnesh, 11 December 2026 |
+| Mohammed Ateequddin (coordinator) | 2025ab05144 | `dialogue.py`, `app.py`, `cli.py`, `scripts/build_report.py`, report, evidence, dialogue tests | 6ece34a, 412525b, 44b2827, d28e727, 4e4f0ee, 5067c25; video 00:00-02:07, 11:26-15:06 | Mohammed Ateequddin, 11 December 2026 |
+| Pradhumn Singh | - | No contribution received | - | - |
 
 ## 10. Use of AI tools
 
