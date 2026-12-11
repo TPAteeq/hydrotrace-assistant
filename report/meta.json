@@ -25,7 +25,7 @@
     },
     {
       "name": "Mohammed Ateequddin (coordinator)",
-      "reg": "[Reg no.]",
+      "reg": "2025ab05144",
       "role": "Dialogue manager, interface and report",
       "module": "dialogue.py, app.py, cli.py, build_report.py",
       "timestamp": "[mm:ss-mm:ss]",

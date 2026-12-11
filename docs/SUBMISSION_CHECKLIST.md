@@ -41,6 +41,8 @@ Copy each member's commit IDs into `CONTRIBUTIONS.md` and `report/meta.json`.
 
 ## 3. Run it on BITS Prayogshala and take screenshots
 
+Done on a team member's laptop because Prayogshala was not available; the report says so next to the images. If Prayogshala comes back before submission, retake them there with the same names, remove that note from `report/report.md` and rebuild.
+
 Save these in `evidence/screenshots/` with exactly these names, and the report picks them up:
 
 | File | What to show |
