@@ -751,3 +751,16 @@ def test_impact_query_reads_only(chat, app):
     assert r.statuses == ["SUCCESS"] and "LET-0004" in r.text and "BAS-0001" in r.text
     assert "[SUCCESS]" not in r.text  # read-only lookups carry no status tag
     assert len(app.repo.audit_entries()) == before
+
+
+def test_model_label_does_not_drop_a_plain_slot_answer(app, monkeypatch):
+    from tests.test_nlu import _settings
+    from hydrotrace.dialogue import DialogueManager
+    from hydrotrace.nlu import LLMParser
+    p = LLMParser(_settings(), "openai", hybrid=True)
+    monkeypatch.setattr(p, "_complete", lambda text: '{"intent": "batch_status"}')
+    dm = DialogueManager(app.repo, app.tools, p)
+    r = dm.handle("hy", "we sowed a new kale batch from seed lot SL-1006 today")
+    assert r.asked == "location"
+    r = dm.handle("hy", "Rack D1, NFT channel")
+    assert r.statuses == ["SUCCESS"] and "KAL-0001" in r.text

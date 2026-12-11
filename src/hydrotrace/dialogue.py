@@ -317,7 +317,10 @@ class DialogueManager:
             if parsed.slots.get(key) and frame["intent"] not in owners:
                 return True
         if parsed.explicit:
-            return True
+            # A model label alone does not override a plain reply that fills the slot we asked for.
+            model_only = parsed.source.startswith("llm") and parsed.keyword_at < 0
+            if not (model_only and not request_like and self._answers(asking, parsed.slots)):
+                return True
         if request_like:
             answers = self._answers(asking, parsed.slots)
             short = len(parsed.text.split()) <= 3
