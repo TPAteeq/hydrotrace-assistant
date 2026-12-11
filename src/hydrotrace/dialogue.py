@@ -7,7 +7,7 @@ from dataclasses import asdict, dataclass, field
 from typing import Any, Callable, Dict, List, Optional
 
 from . import responder, rules
-from .nlu.preprocess import MAX_INPUT_CHARS, RE_YES
+from .nlu.preprocess import MAX_INPUT_CHARS, RE_WITHHOLDING, RE_YES
 from .nlu.rule_parser import ParseResult
 from .repository import Repository
 from .tools import ActionResult, Coordinator, Status
@@ -24,6 +24,8 @@ REQUIRED = {
     "discard_batch": ["batch_id", "reason"],
     "notify": ["message"],
     "print_label": ["harvest_id"],
+    "log_treatment": ["batch_id", "product"],
+    "impact_query": [],
 }
 
 QUESTIONS = {
@@ -40,6 +42,7 @@ QUESTIONS = {
     "message": "What should the notification say?",
     "harvest_id": "Which harvest is this for? For example H-LET-0004-01.",
     "date": "Which date? Please use YYYY-MM-DD, or say today, yesterday or 'N days ago'.",
+    "product": "Which product was applied? Add the withholding period if it has one, e.g. 'neem oil, 7 day withholding'.",
 }
 
 # When we ask for one of these, the user's whole reply is the answer.
@@ -49,7 +52,7 @@ FREE_TEXT_SLOTS = {"resolution", "reason", "message"}
 NO_IMPLICIT_BATCH = {"discard_batch", "split_batch"}
 
 # Intents whose date matters. Elsewhere an unreadable date is simply ignored.
-DATED_INTENTS = {"register_batch", "log_observation", "record_harvest"}
+DATED_INTENTS = {"register_batch", "log_observation", "record_harvest", "log_treatment"}
 
 # Parser bookkeeping that should never be copied into a frame.
 TRANSIENT_SLOTS = {"reference", "ordinal", "bare_number", "batch_ids", "negated", "direction_given",
@@ -66,6 +69,9 @@ PAYLOAD_INTENTS = {
     "weight_kg": {"record_harvest"},
     "harvest_id": {"trace_lineage", "print_label"},
     "seed_lot": {"register_batch"},
+    "product": {"log_treatment"},
+    "withholding_days": {"log_treatment"},
+    "window_days": {"impact_query"},
 }
 
 RE_REQUEST_LIKE = re.compile(r"^\s*(could|can|would|will|please|show|what|what's|how|how's|where|which|"
@@ -103,7 +109,7 @@ RE_UNSURE = re.compile(r"\b(not sure|unsure|whether|maybe|might|probably|perhaps
 # Write intents, split by what a write means. An event intent records something that
 # physically happened, so a plan or a future tense means there is nothing to record yet.
 # An action intent asks the assistant to do something, so "I want to split ..." is fine.
-EVENT_INTENTS = {"register_batch", "log_observation", "record_harvest"}
+EVENT_INTENTS = {"register_batch", "log_observation", "record_harvest", "log_treatment"}
 ACTION_INTENTS = {"resolve_issue", "split_batch", "discard_batch", "notify", "print_label"}
 WRITE_INTENTS = EVENT_INTENTS | ACTION_INTENTS
 RE_STATE_QUESTION = re.compile(r"^\s*(?:please\s+)?(have|has|had|was|were|did|is|are|does|do|check|verify|confirm|see if|"
@@ -349,6 +355,11 @@ class DialogueManager:
         elif asking == "weight_kg" and "weight_kg" not in reply_slots and "bare_number" in parsed.slots:
             slots["weight_kg"] = parsed.slots["bare_number"]
             notes.append("(I took %g as kilograms.)" % parsed.slots["bare_number"])
+        elif asking == "product" and "product" not in reply_slots:
+            # A bare answer ("neem oil, 7 day withholding"): the product is the text minus the period.
+            product = RE_WITHHOLDING.sub("", parsed.text).strip(" .,;-")
+            if product and not RE_NON_ANSWER.match(product):
+                reply_slots["product"] = product
         if asking == "batch_id" and RE_UNSURE.search(parsed.text) and any(
                 k in parsed.slots for k in ("batch_id", "ordinal", "crop", "location")):
             return Reply("I need you to be sure which batch it is before I save anything. %s"
@@ -723,6 +734,12 @@ class DialogueManager:
                                           "reason": slots["reason"]}
         elif intent == "notify":
             results.append(t.notify(slots.get("recipient") or "shift lead", slots["message"]))
+        elif intent == "log_treatment":
+            results.append(t.log_treatment(slots["batch_id"], slots["product"],
+                                           withholding_days=slots.get("withholding_days", 0), applied_on=when))
+        elif intent == "impact_query":
+            results.append(t.impact_query(window_days=slots.get("window_days", 7), location=slots.get("location"),
+                                          kind=slots.get("query_kind"), batch_id=slots.get("batch_id")))
         elif intent == "print_label":
             results.append(t.print_label(slots["harvest_id"]))
 

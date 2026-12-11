@@ -19,8 +19,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="hydrotrace", description="Chat with the traceability assistant.")
     ap.add_argument("--db", help="SQLite file (default from HYDRO_DB_PATH)")
     ap.add_argument("--session", default=None, help="Session ID. Reuse one to resume a conversation.")
-    ap.add_argument("--backend", choices=["rule", "anthropic", "openai"],
-                    help="Override HYDRO_NLU_BACKEND for this run")
+    ap.add_argument("--backend", choices=["rule", "hybrid", "anthropic", "openai"],
+                    help="Override HYDRO_NLU_BACKEND for this run (hybrid = rules first, local LLM when unsure)")
     ap.add_argument("--seed", action="store_true", help="Reset the database to the synthetic demo farm first")
     ap.add_argument("--once", metavar="TEXT", help="Send one message, print the reply and exit")
     args = ap.parse_args(argv)
@@ -43,7 +43,12 @@ def main(argv=None) -> int:
     shown = db_path
     if db_path != ":memory:" and os.path.abspath(db_path).startswith(os.getcwd() + os.sep):
         shown = os.path.relpath(db_path)
-    print(BANNER.format(parser=getattr(app.parser, "name", "rule"), db=shown, session=session))
+    parser_label = getattr(app.parser, "name", "rule")
+    if hasattr(app.parser, "ping"):
+        parser_label += " (%s)" % getattr(app.parser, "model", "")
+        if not app.parser.ping():
+            parser_label += " UNREACHABLE: every turn will use the rule parser until the model server is up"
+    print(BANNER.format(parser=parser_label, db=shown, session=session))
     while True:
         try:
             text = input("you> ")

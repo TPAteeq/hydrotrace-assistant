@@ -722,3 +722,32 @@ def test_corrected_reading_is_refused(chat, app):
 
 def test_polite_plain_request_still_works(chat, app):
     assert chat("Could you split LET-0005 into Rack E1 and Rack E2?").statuses == ["SUCCESS"]
+
+
+# Treatment frames and the impact query through the dialogue manager.
+
+def test_treatment_asks_for_product_then_blocks_harvest(chat, app):
+    r = chat("dosed LET-0001")
+    assert r.asked == "product" and r.statuses == []
+    r = chat("neem oil, 7 day withholding")
+    assert r.statuses == ["SUCCESS"] and "neem oil" in r.text and "2026-12-17" in r.text
+    t = app.repo.treatments_for_batch("LET-0001")
+    assert len(t) == 1 and t[0]["product"] == "neem oil" and t[0]["withholding_days"] == 7
+    r = chat("harvested 2 kg from it")
+    assert r.statuses == ["BLOCKED"] and "neem oil" in r.text
+    assert app.repo.harvests_for_batch("LET-0001") == []
+
+
+def test_planned_treatment_is_not_recorded(chat, app):
+    r = chat("we will spray LET-0002 with neem oil tomorrow")
+    assert "hasn't happened yet" in r.text and "[SUCCESS]" not in r.text
+    assert r.intent == "batch_status"  # answered from the record instead
+    assert app.repo.treatments_for_batch("LET-0002") == []
+
+
+def test_impact_query_reads_only(chat, app):
+    before = len(app.repo.audit_entries())
+    r = chat("which batches had readings out of range in the last 14 days?")
+    assert r.statuses == ["SUCCESS"] and "LET-0004" in r.text and "BAS-0001" in r.text
+    assert "[SUCCESS]" not in r.text  # read-only lookups carry no status tag
+    assert len(app.repo.audit_entries()) == before
