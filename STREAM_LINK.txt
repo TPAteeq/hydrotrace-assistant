@@ -1,0 +1,3 @@
+Microsoft Stream recording (institutional access): <paste link here>
+Duration: <mm:ss>
+Check before submitting: the link opens for faculty, playback works, and the timestamps in CONTRIBUTIONS.md match the video.

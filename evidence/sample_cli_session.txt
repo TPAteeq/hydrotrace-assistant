@@ -1,0 +1,41 @@
+HydroTrace: hydroponic crop-batch traceability assistant (Group 52, Phase I)
+Parser: rule | Database: data/hydrotrace.db | Session: demo
+Type 'help' for examples. Commands: :state  :reset  :quit
+
+you> bot> There are 4 matching lettuce batches:
+       1. LET-0001 at Rack A1 (ACTIVE, sown 2026-10-31)
+       2. LET-0002 at Rack A2 (ACTIVE, sown 2026-11-22)
+       3. LET-0004 at Rack A3 (ACTIVE, sown 2026-10-26)
+       4. LET-0005 at Rack A5 (ACTIVE, sown 2026-10-26)
+     Which one do you mean?
+you> bot> [SUCCESS] Logged pH 6.2 on LET-0002 (observation #70). Severity OK: within target 5.5-6.5.
+you> bot> (Using LET-0002 from earlier in our conversation.)
+     LET-0002: lettuce Lollo Rosso, Rack A2, NFT, ACTIVE, day 18, seed lot SL-1003
+     Latest EC readings: none recorded.
+     Open critical issues: none
+you> bot> [BLOCKED] Harvest NOT recorded.
+       - batch status is ON_HOLD, only ACTIVE batches can be harvested
+       - unresolved critical observation(s): #69 root rot
+you> bot> (Using BAS-0001 from earlier in our conversation.)
+     [PENDING APPROVAL] Resolving BAS-0001 will close #69 root rot and lift the hold. Corrective action on record: "resolved it by replacing the reservoir and trimming the roots". Reply 'yes' to confirm or 'no' to leave it open.
+you> bot> [SUCCESS] Resolved 1 critical observation(s) on BAS-0001. The hold is lifted and BAS-0001 is ACTIVE again.
+you> bot> (Using BAS-0001 from earlier in our conversation.)
+     [SUCCESS] Recorded harvest H-BAS-0001-01: 2 kg from BAS-0001 (seed lot SL-1002) on 2026-12-10.
+you> bot> Harvest H-BAS-0001-01: 2 kg, harvested 2026-12-10
+       └ batch BAS-0001: basil Genovese, Rack B1, ACTIVE, sown 2026-11-08
+         └ seed lot SL-1002: Genovese, supplier Leafline Supply (synthetic), received 2026-10-21, status OK
+     Flagged observations along this lineage:
+       - BAS-0001 2026-12-08  root rot  [CRITICAL]  resolved 2026-12-10: resolved it by replacing the reservoir and trimming the roots
+you> bot> (Using harvest H-BAS-0001-01 from earlier.)
+     [FAILED] Label printer is unavailable, no label was printed.
+       - HYDRO_LABEL_PRINTER_URL is not configured
+     Nothing was changed. You can try again once the problem is fixed.
+you> bot> That reads as a question, so I didn't record anything. If you want me to do it, say it as an instruction. Here is what the record shows:
+     LET-0001: lettuce Butterhead, Rack A1, NFT, ACTIVE, day 40, seed lot SL-1001
+     Latest observations:
+       - 2026-12-08  temp 21 C  [OK]
+       - 2026-12-08  pH 6.3  [OK]
+       - 2026-12-03  EC 1 mS/cm  [OK]
+       - 2026-12-03  pH 6  [OK]
+     Open critical issues: none
+you> 

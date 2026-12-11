@@ -1,0 +1,175 @@
+{
+  "parser": "rule",
+  "sources": {
+    "rule": 66
+  },
+  "utterances": 66,
+  "correct": 65,
+  "intent_accuracy": 0.9848,
+  "macro_f1": 0.9934,
+  "slot_accuracy": {
+    "batch_id": 1.0,
+    "seed_lot": 1.0,
+    "weight_kg": 1.0,
+    "readings": 0.8571,
+    "product": 1.0,
+    "withholding_days": 1.0,
+    "window_days": 1.0
+  },
+  "slot_support": {
+    "batch_id": 33,
+    "seed_lot": 3,
+    "weight_kg": 5,
+    "readings": 7,
+    "product": 3,
+    "withholding_days": 2,
+    "window_days": 3
+  },
+  "latency_ms_p50": 0.18,
+  "latency_ms_p90": 0.254,
+  "latency_ms_max": 2.291,
+  "llm_calls": 0,
+  "errors": [
+    [
+      "Morning pH check on LET-0004 came back 6.0",
+      "log_observation",
+      "batch_status",
+      "rule"
+    ]
+  ],
+  "per_intent": [
+    {
+      "intent": "batch_status",
+      "support": 6,
+      "precision": 0.8571,
+      "recall": 1.0,
+      "f1": 0.9231
+    },
+    {
+      "intent": "confirm",
+      "support": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "intent": "deny",
+      "support": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "intent": "discard_batch",
+      "support": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "intent": "greet",
+      "support": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "intent": "harvest_readiness",
+      "support": 4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "intent": "help",
+      "support": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "intent": "impact_query",
+      "support": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "intent": "list_batches",
+      "support": 4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "intent": "log_observation",
+      "support": 11,
+      "precision": 1.0,
+      "recall": 0.9091,
+      "f1": 0.9524
+    },
+    {
+      "intent": "log_treatment",
+      "support": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "intent": "notify",
+      "support": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "intent": "print_label",
+      "support": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "intent": "record_harvest",
+      "support": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "intent": "register_batch",
+      "support": 4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "intent": "resolve_issue",
+      "support": 4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "intent": "split_batch",
+      "support": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "intent": "trace_lineage",
+      "support": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "intent": "unknown",
+      "support": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  ]
+}

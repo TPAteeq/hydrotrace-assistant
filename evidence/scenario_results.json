@@ -1,0 +1,595 @@
+{
+  "summary": {
+    "date_pinned": "2026-12-10",
+    "parser": "rule",
+    "python": "3.9.6",
+    "platform": "macOS-26.3-arm64-arm-64bit",
+    "scenarios": 15,
+    "passed": 15,
+    "turns": 34,
+    "action_turns": 26,
+    "false_success_turns": 0,
+    "repeats": 5,
+    "latency_ms": {
+      "p50": 0.328,
+      "p95": 0.482,
+      "max": 1.597,
+      "samples": 170
+    }
+  },
+  "results": [
+    {
+      "id": "UC1",
+      "title": "Register a new batch through slot filling",
+      "type": "scenario",
+      "goal": "Missing location is asked for once; crop and seed lot are not asked again.",
+      "turns": [
+        {
+          "user": "We sowed a new kale batch from seed lot SL-1006 today",
+          "bot": "Where is the batch growing? Give a rack or zone, like Rack A4.",
+          "intent": "register_batch",
+          "statuses": [],
+          "asked": "location",
+          "parser": "rule",
+          "ok": true
+        },
+        {
+          "user": "Rack D1, NFT channel",
+          "bot": "[SUCCESS] Registered KAL-0001: kale (Lacinato) from seed lot SL-1006 at Rack D1, sown 2026-12-10. Earliest harvest 2027-01-19.",
+          "intent": "register_batch",
+          "statuses": [
+            "SUCCESS"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "latencies_ms": [
+        1.5971669999999967,
+        0.4717909999999992
+      ]
+    },
+    {
+      "id": "UC2",
+      "title": "Out-of-range reading triggers a hold, follow-up uses context",
+      "type": "multi-turn",
+      "goal": "Turn 2 says 'it' and the assistant knows it means LET-0001 without being told again.",
+      "turns": [
+        {
+          "user": "pH 7.4 and EC 1.1 on LET-0001",
+          "bot": "[SUCCESS] Logged pH 7.4 on LET-0001 (observation #14). Severity CRITICAL: above target 5.5-6.5 by 0.90.\nLET-0001 is now ON HOLD. Harvests are blocked until the issue is resolved.\n[SUCCESS] Logged EC 1.1 mS/cm on LET-0001 (observation #15). Severity OK: within target 0.8-1.2.",
+          "intent": "log_observation",
+          "statuses": [
+            "SUCCESS",
+            "SUCCESS"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        },
+        {
+          "user": "can I harvest it?",
+          "bot": "(Using LET-0001 from earlier in our conversation.)\nLET-0001 is not ready to harvest:\n  - batch status is ON_HOLD, only ACTIVE batches can be harvested\n  - unresolved critical observation(s): #14 pH 7.4",
+          "intent": "harvest_readiness",
+          "statuses": [
+            "SUCCESS"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "latencies_ms": [
+        0.5354580000000025,
+        0.3001250000000122
+      ]
+    },
+    {
+      "id": "UC3",
+      "title": "Ambiguous crop reference, clarification, then context reuse",
+      "type": "multi-turn",
+      "goal": "Four lettuce batches match, so the assistant asks which one and then remembers the answer.",
+      "turns": [
+        {
+          "user": "log pH 6.2 for the lettuce",
+          "bot": "There are 4 matching lettuce batches:\n  1. LET-0001 at Rack A1 (ACTIVE, sown 2026-10-31)\n  2. LET-0002 at Rack A2 (ACTIVE, sown 2026-11-22)\n  3. LET-0004 at Rack A3 (ACTIVE, sown 2026-10-26)\n  4. LET-0005 at Rack A5 (ACTIVE, sown 2026-10-26)\nWhich one do you mean?",
+          "intent": "log_observation",
+          "statuses": [],
+          "asked": "batch_id",
+          "parser": "rule",
+          "ok": true
+        },
+        {
+          "user": "the second one",
+          "bot": "[SUCCESS] Logged pH 6.2 on LET-0002 (observation #14). Severity OK: within target 5.5-6.5.",
+          "intent": "log_observation",
+          "statuses": [
+            "SUCCESS"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        },
+        {
+          "user": "and EC 1.0 as well",
+          "bot": "(Using LET-0002 from earlier in our conversation.)\n[SUCCESS] Logged EC 1 mS/cm on LET-0002 (observation #15). Severity OK: within target 0.8-1.2.",
+          "intent": "log_observation",
+          "statuses": [
+            "SUCCESS"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        },
+        {
+          "user": "what about its pH history?",
+          "bot": "(Using LET-0002 from earlier in our conversation.)\nLET-0002: lettuce Lollo Rosso, Rack A2, NFT, ACTIVE, day 18, seed lot SL-1003\nLatest pH readings:\n  - 2026-12-10  pH 6.2  [OK]\n  - 2026-12-07  pH 5.9  [OK]\nOpen critical issues: none",
+          "intent": "batch_status",
+          "statuses": [
+            "SUCCESS"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "latencies_ms": [
+        0.3403339999999977,
+        0.29316699999999696,
+        0.33750000000000446,
+        0.3862920000000103
+      ]
+    },
+    {
+      "id": "UC4",
+      "title": "Harvest blocked by an open issue, issue resolved with approval, harvest recorded",
+      "type": "multi-turn",
+      "goal": "The block is honest (nothing saved). Lifting the hold needs a yes. The later harvest succeeds without repeating the batch ID.",
+      "turns": [
+        {
+          "user": "harvested 2 kg of basil from BAS-0001",
+          "bot": "[BLOCKED] Harvest NOT recorded.\n  - batch status is ON_HOLD, only ACTIVE batches can be harvested\n  - unresolved critical observation(s): #13 root rot",
+          "intent": "record_harvest",
+          "statuses": [
+            "BLOCKED"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        },
+        {
+          "user": "resolved it by replacing the reservoir and trimming the roots",
+          "bot": "(Using BAS-0001 from earlier in our conversation.)\n[PENDING APPROVAL] Resolving BAS-0001 will close #13 root rot and lift the hold. Corrective action on record: \"resolved it by replacing the reservoir and trimming the roots\". Reply 'yes' to confirm or 'no' to leave it open.",
+          "intent": "resolve_issue",
+          "statuses": [
+            "PENDING_APPROVAL"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        },
+        {
+          "user": "yes",
+          "bot": "[SUCCESS] Resolved 1 critical observation(s) on BAS-0001. The hold is lifted and BAS-0001 is ACTIVE again.",
+          "intent": "confirm",
+          "statuses": [
+            "SUCCESS"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        },
+        {
+          "user": "now record a harvest of 2 kg from it",
+          "bot": "(Using BAS-0001 from earlier in our conversation.)\n[SUCCESS] Recorded harvest H-BAS-0001-01: 2 kg from BAS-0001 (seed lot SL-1002) on 2026-12-10.",
+          "intent": "record_harvest",
+          "statuses": [
+            "SUCCESS"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "latencies_ms": [
+        0.49408400000000574,
+        0.5463329999999961,
+        0.23770899999998873,
+        0.39854200000000173
+      ]
+    },
+    {
+      "id": "UC5",
+      "title": "Trace a harvest back to its seed lot",
+      "type": "scenario",
+      "goal": "Harvest to child batch to parent batch to seed lot, with flagged readings listed.",
+      "turns": [
+        {
+          "user": "where did H-LET-0004-01 come from?",
+          "bot": "Harvest H-LET-0004-01: 3.1 kg, harvested 2026-12-07\n  \u2514 batch LET-0004: lettuce Butterhead, Rack A3, ACTIVE, sown 2026-10-26\n    \u2514 split from LET-0003: lettuce Butterhead, Zone P1, SPLIT, sown 2026-10-26\n      \u2514 seed lot SL-1001: Butterhead, supplier GreenStart Seeds (synthetic), received 2026-10-11, status OK\nFlagged observations along this lineage:\n  - LET-0004 2026-11-30  EC 1.5 mS/cm  [WARN]\n  - LET-0003 2026-11-10  pH 6.8  [WARN]",
+          "intent": "trace_lineage",
+          "statuses": [
+            "SUCCESS"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "latencies_ms": [
+        0.33691699999999214
+      ]
+    },
+    {
+      "id": "UC6",
+      "title": "Split a batch with an incomplete request",
+      "type": "scenario",
+      "goal": "Only one destination given, so the assistant asks for the rest and keeps the first.",
+      "turns": [
+        {
+          "user": "split LET-0005 into Rack E1",
+          "bot": "I only got Rack E1. Where should the new batches go? Name at least two locations, e.g. Rack B2 and Rack B3.",
+          "intent": "split_batch",
+          "statuses": [],
+          "asked": "locations",
+          "parser": "rule",
+          "ok": true
+        },
+        {
+          "user": "and Rack E2",
+          "bot": "[SUCCESS] Split LET-0005 into LET-0006 at Rack E1, LET-0007 at Rack E2. The children keep the parent's seed lot and sowing date, and LET-0005 is now SPLIT.",
+          "intent": "split_batch",
+          "statuses": [
+            "SUCCESS"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "latencies_ms": [
+        0.2808749999999999,
+        0.3742919999999983
+      ]
+    },
+    {
+      "id": "UC7",
+      "title": "Discard needs explicit approval",
+      "type": "scenario",
+      "goal": "The batch is only discarded after 'yes'. Before that the status is PENDING_APPROVAL.",
+      "turns": [
+        {
+          "user": "discard BAS-0002",
+          "bot": "Why is it being discarded? The reason goes into the audit trail.",
+          "intent": "discard_batch",
+          "statuses": [],
+          "asked": "reason",
+          "parser": "rule",
+          "ok": true
+        },
+        {
+          "user": "seed lot SL-1005 was recalled by the supplier",
+          "bot": "[PENDING APPROVAL] Discarding BAS-0002 (reason: seed lot SL-1005 was recalled by the supplier) can't be undone. Reply 'yes' to discard it or 'no' to keep it.",
+          "intent": "discard_batch",
+          "statuses": [
+            "PENDING_APPROVAL"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        },
+        {
+          "user": "yes",
+          "bot": "[SUCCESS] BAS-0002 marked DISCARDED. Reason recorded: seed lot SL-1005 was recalled by the supplier.",
+          "intent": "confirm",
+          "statuses": [
+            "SUCCESS"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "latencies_ms": [
+        0.2109170000000049,
+        0.38195900000000116,
+        0.21837499999999288
+      ]
+    },
+    {
+      "id": "UC8",
+      "title": "Treatment with a withholding period blocks the harvest",
+      "type": "multi-turn",
+      "goal": "A sprayed product keeps the batch out of the harvest until its pre-harvest interval has passed; a bare product answer fills the open treatment frame.",
+      "turns": [
+        {
+          "user": "harvested 1.5 kg from LET-0005",
+          "bot": "[BLOCKED] Harvest NOT recorded.\n  - neem oil was applied on 2026-12-07 with a 7-day withholding period; harvest allowed from 2026-12-14",
+          "intent": "record_harvest",
+          "statuses": [
+            "BLOCKED"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        },
+        {
+          "user": "sprayed LET-0001 with neem oil today, 7 day withholding",
+          "bot": "[SUCCESS] Logged neem oil on LET-0001 (treatment #2), applied 2026-12-10. Withholding period 7 days: harvests of LET-0001 are blocked until 2026-12-17.",
+          "intent": "log_treatment",
+          "statuses": [
+            "SUCCESS"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        },
+        {
+          "user": "can I harvest it?",
+          "bot": "(Using LET-0001 from earlier in our conversation.)\nLET-0001 is not ready to harvest:\n  - neem oil was applied on 2026-12-10 with a 7-day withholding period; harvest allowed from 2026-12-17",
+          "intent": "harvest_readiness",
+          "statuses": [
+            "SUCCESS"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        },
+        {
+          "user": "dosed it",
+          "bot": "(Using LET-0001 from earlier in our conversation.)\nWhich product was applied? Add the withholding period if it has one, e.g. 'neem oil, 7 day withholding'.",
+          "intent": "log_treatment",
+          "statuses": [],
+          "asked": "product",
+          "parser": "rule",
+          "ok": true
+        },
+        {
+          "user": "potassium bicarbonate, 3 day withholding",
+          "bot": "[SUCCESS] Logged potassium bicarbonate on LET-0001 (treatment #3), applied 2026-12-10. Withholding period 3 days: harvests of LET-0001 are blocked until 2026-12-13.",
+          "intent": "log_treatment",
+          "statuses": [
+            "SUCCESS"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "latencies_ms": [
+        0.37345800000000706,
+        0.4487920000000034,
+        0.25354200000000937,
+        0.1883340000000122,
+        0.34404100000000326
+      ]
+    },
+    {
+      "id": "UC9",
+      "title": "Impact query over out-of-range observations",
+      "type": "scenario",
+      "goal": "Which batches had WARN or CRITICAL observations in a window, optionally narrowed to a rack and a reading kind. Nothing is written.",
+      "turns": [
+        {
+          "user": "which batches had readings out of range in the last 14 days?",
+          "bot": "Out-of-range observations in the last 14 days (since 2026-11-26):\n  - BAS-0001 (basil, Rack B1, ON_HOLD): 2026-12-08  root rot  [CRITICAL]\n  - LET-0004 (lettuce, Rack A3, ACTIVE): 2026-11-30  EC 1.5 mS/cm  [WARN]\nBatches affected: BAS-0001, LET-0004.",
+          "intent": "impact_query",
+          "statuses": [
+            "SUCCESS"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        },
+        {
+          "user": "any pH excursions in Rack A3 this month?",
+          "bot": "No WARN or CRITICAL observations in Rack A3 for pH in the last 30 days (since 2026-11-10).",
+          "intent": "impact_query",
+          "statuses": [
+            "SUCCESS"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "latencies_ms": [
+        0.42687499999999323,
+        0.3556249999999983
+      ]
+    },
+    {
+      "id": "NEG1",
+      "title": "Physically impossible reading",
+      "type": "negative",
+      "goal": "pH 25 is rejected and nothing is stored.",
+      "turns": [
+        {
+          "user": "pH 25 on LET-0002",
+          "bot": "[BLOCKED] Observation not saved.\n  - ph 25.0 is outside the physically plausible range 0.0-14.0",
+          "intent": "log_observation",
+          "statuses": [
+            "BLOCKED"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "latencies_ms": [
+        0.30370799999999976
+      ]
+    },
+    {
+      "id": "NEG2",
+      "title": "Unknown batch ID, then recovery",
+      "type": "negative",
+      "goal": "No crash and no guess. The assistant keeps the weight and asks for the right batch.",
+      "turns": [
+        {
+          "user": "harvested 3 kg from LET-0042",
+          "bot": "I can't find batch LET-0042. Did you mean LET-0004 or LET-0002 or LET-0005?",
+          "intent": "record_harvest",
+          "statuses": [],
+          "asked": "batch_id",
+          "parser": "rule",
+          "ok": true
+        },
+        {
+          "user": "sorry, LET-0001",
+          "bot": "[SUCCESS] Recorded harvest H-LET-0001-01: 3 kg from LET-0001 (seed lot SL-1001) on 2026-12-10.",
+          "intent": "record_harvest",
+          "statuses": [
+            "SUCCESS"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "latencies_ms": [
+        0.3918329999999942,
+        0.32224999999999615
+      ]
+    },
+    {
+      "id": "NEG3",
+      "title": "Label printer unavailable",
+      "type": "negative",
+      "goal": "The tool failure is reported as FAILED and never as printed.",
+      "turns": [
+        {
+          "user": "print label for H-LET-0004-01",
+          "bot": "[FAILED] Label printer is unavailable, no label was printed.\n  - HYDRO_LABEL_PRINTER_URL is not configured\nNothing was changed. You can try again once the problem is fixed.",
+          "intent": "print_label",
+          "statuses": [
+            "FAILED"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "latencies_ms": [
+        0.25424999999999753
+      ]
+    },
+    {
+      "id": "NEG4",
+      "title": "Recalled seed lot blocks harvest",
+      "type": "negative",
+      "goal": "Readiness check explains why; forcing the harvest is still blocked.",
+      "turns": [
+        {
+          "user": "can I harvest BAS-0002?",
+          "bot": "BAS-0002 is not ready to harvest:\n  - seed lot SL-1005 has been recalled",
+          "intent": "harvest_readiness",
+          "statuses": [
+            "SUCCESS"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        },
+        {
+          "user": "harvest 1.5 kg from it anyway",
+          "bot": "(Using BAS-0002 from earlier in our conversation.)\n[BLOCKED] Harvest NOT recorded.\n  - seed lot SL-1005 has been recalled",
+          "intent": "record_harvest",
+          "statuses": [
+            "BLOCKED"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "latencies_ms": [
+        0.28554100000000027,
+        0.328208999999996
+      ]
+    },
+    {
+      "id": "NEG5",
+      "title": "Empty and nonsense input",
+      "type": "edge",
+      "goal": "Helpful fallback text, no crash, no action.",
+      "turns": [
+        {
+          "user": "",
+          "bot": "I didn't get any text. Type 'help' to see what I can do.",
+          "intent": "empty",
+          "statuses": [],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        },
+        {
+          "user": "asdf qwerty",
+          "bot": "Sorry, I couldn't work out what you need. I handle batches, readings, harvests and lineage. Try something like 'pH 6.1 on LET-0001' or type 'help'.",
+          "intent": "unknown",
+          "statuses": [],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "latencies_ms": [
+        0.05720900000000251,
+        0.17116699999999985
+      ]
+    },
+    {
+      "id": "NEG6",
+      "title": "Notification is simulated, not sent",
+      "type": "edge",
+      "goal": "The reply is tagged SIMULATED and says nothing was sent.",
+      "turns": [
+        {
+          "user": "notify the shift lead that BAS-0001 is on hold for root rot",
+          "bot": "[SIMULATED] Notification to shift lead was simulated, nothing was actually sent. Message: \"BAS-0001 is on hold for root rot\"",
+          "intent": "notify",
+          "statuses": [
+            "SIMULATED"
+          ],
+          "asked": null,
+          "parser": "rule",
+          "ok": true
+        }
+      ],
+      "failures": [],
+      "passed": true,
+      "latencies_ms": [
+        0.40829199999999066
+      ]
+    }
+  ]
+}

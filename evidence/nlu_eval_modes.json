@@ -1,0 +1,1150 @@
+{
+  "model": "qwen2.5:3b",
+  "skipped": [],
+  "results": [
+    {
+      "backend": "rule",
+      "dataset": "canonical",
+      "parser": "rule",
+      "sources": {
+        "rule": 66
+      },
+      "utterances": 66,
+      "correct": 65,
+      "intent_accuracy": 0.9848,
+      "macro_f1": 0.9934,
+      "slot_accuracy": {
+        "batch_id": 1.0,
+        "seed_lot": 1.0,
+        "weight_kg": 1.0,
+        "readings": 0.8571,
+        "product": 1.0,
+        "withholding_days": 1.0,
+        "window_days": 1.0
+      },
+      "slot_support": {
+        "batch_id": 33,
+        "seed_lot": 3,
+        "weight_kg": 5,
+        "readings": 7,
+        "product": 3,
+        "withholding_days": 2,
+        "window_days": 3
+      },
+      "latency_ms_p50": 0.358,
+      "latency_ms_p90": 0.495,
+      "latency_ms_max": 3.831,
+      "llm_calls": 0,
+      "errors": [
+        [
+          "Morning pH check on LET-0004 came back 6.0",
+          "log_observation",
+          "batch_status",
+          "rule"
+        ]
+      ],
+      "per_intent": [
+        {
+          "intent": "batch_status",
+          "support": 6,
+          "precision": 0.8571,
+          "recall": 1.0,
+          "f1": 0.9231
+        },
+        {
+          "intent": "confirm",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "deny",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "discard_batch",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "greet",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "harvest_readiness",
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "help",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "impact_query",
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "list_batches",
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "log_observation",
+          "support": 11,
+          "precision": 1.0,
+          "recall": 0.9091,
+          "f1": 0.9524
+        },
+        {
+          "intent": "log_treatment",
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "notify",
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "print_label",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "record_harvest",
+          "support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "register_batch",
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "resolve_issue",
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "split_batch",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "trace_lineage",
+          "support": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "unknown",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      ]
+    },
+    {
+      "backend": "rule",
+      "dataset": "paraphrases",
+      "parser": "rule",
+      "sources": {
+        "rule": 24
+      },
+      "utterances": 24,
+      "correct": 10,
+      "intent_accuracy": 0.4167,
+      "macro_f1": 0.3609,
+      "slot_accuracy": {
+        "batch_id": 1.0,
+        "seed_lot": 1.0,
+        "harvest_id": 1.0,
+        "weight_kg": 1.0,
+        "withholding_days": 1.0,
+        "window_days": 1.0
+      },
+      "slot_support": {
+        "batch_id": 11,
+        "seed_lot": 1,
+        "harvest_id": 2,
+        "weight_kg": 1,
+        "withholding_days": 1,
+        "window_days": 2
+      },
+      "latency_ms_p50": 0.396,
+      "latency_ms_p90": 0.522,
+      "latency_ms_max": 0.546,
+      "llm_calls": 0,
+      "errors": [
+        [
+          "LET-0002 can go in the bin, it is beyond saving",
+          "discard_batch",
+          "batch_status",
+          "rule"
+        ],
+        [
+          "we pulled 3.5 kg off LET-0001 this morning",
+          "record_harvest",
+          "batch_status",
+          "rule"
+        ],
+        [
+          "is LET-0002 good to go for cutting?",
+          "harvest_readiness",
+          "batch_status",
+          "rule"
+        ],
+        [
+          "how many batches do we have growing right now",
+          "list_batches",
+          "unknown",
+          "rule"
+        ],
+        [
+          "the root rot on BAS-0001 is sorted, we swapped the reservoir",
+          "resolve_issue",
+          "log_observation",
+          "rule"
+        ],
+        [
+          "LET-0001 needs to be divided between Rack E3 and Rack E4",
+          "split_batch",
+          "batch_status",
+          "rule"
+        ],
+        [
+          "get a label out for H-LET-0004-01",
+          "print_label",
+          "trace_lineage",
+          "rule"
+        ],
+        [
+          "any readings gone bad in the past week?",
+          "impact_query",
+          "batch_status",
+          "rule"
+        ],
+        [
+          "which racks had EC trouble over the last 14 days",
+          "impact_query",
+          "batch_status",
+          "rule"
+        ],
+        [
+          "temperature in LET-0001 hit 31 this afternoon",
+          "log_observation",
+          "batch_status",
+          "rule"
+        ],
+        [
+          "we started a fresh batch of spinach off SL-1004 in Rack C2",
+          "register_batch",
+          "unknown",
+          "rule"
+        ],
+        [
+          "nothing to report on LET-0002, roots look clean",
+          "log_observation",
+          "batch_status",
+          "rule"
+        ],
+        [
+          "yep go for it",
+          "confirm",
+          "unknown",
+          "rule"
+        ],
+        [
+          "the humidity in rack A2 has been sitting around 85 percent",
+          "log_observation",
+          "batch_status",
+          "rule"
+        ]
+      ],
+      "per_intent": [
+        {
+          "intent": "batch_status",
+          "support": 2,
+          "precision": 0.1818,
+          "recall": 1.0,
+          "f1": 0.3077
+        },
+        {
+          "intent": "confirm",
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "intent": "deny",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "discard_batch",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667
+        },
+        {
+          "intent": "harvest_readiness",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667
+        },
+        {
+          "intent": "impact_query",
+          "support": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "intent": "list_batches",
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "intent": "log_observation",
+          "support": 4,
+          "precision": 0.5,
+          "recall": 0.25,
+          "f1": 0.3333
+        },
+        {
+          "intent": "log_treatment",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "notify",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "print_label",
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "intent": "record_harvest",
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "intent": "register_batch",
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "intent": "resolve_issue",
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "intent": "split_batch",
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "intent": "trace_lineage",
+          "support": 2,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8
+        }
+      ]
+    },
+    {
+      "backend": "hybrid",
+      "dataset": "canonical",
+      "parser": "hybrid:openai",
+      "sources": {
+        "rule": 65,
+        "llm:openai": 1
+      },
+      "utterances": 66,
+      "correct": 65,
+      "intent_accuracy": 0.9848,
+      "macro_f1": 0.9934,
+      "slot_accuracy": {
+        "batch_id": 1.0,
+        "seed_lot": 1.0,
+        "weight_kg": 1.0,
+        "readings": 0.8571,
+        "product": 1.0,
+        "withholding_days": 1.0,
+        "window_days": 1.0
+      },
+      "slot_support": {
+        "batch_id": 33,
+        "seed_lot": 3,
+        "weight_kg": 5,
+        "readings": 7,
+        "product": 3,
+        "withholding_days": 2,
+        "window_days": 3
+      },
+      "latency_ms_p50": 0.621,
+      "latency_ms_p90": 1.121,
+      "latency_ms_max": 8478.441,
+      "llm_calls": 1,
+      "errors": [
+        [
+          "Morning pH check on LET-0004 came back 6.0",
+          "log_observation",
+          "batch_status",
+          "rule"
+        ]
+      ],
+      "per_intent": [
+        {
+          "intent": "batch_status",
+          "support": 6,
+          "precision": 0.8571,
+          "recall": 1.0,
+          "f1": 0.9231
+        },
+        {
+          "intent": "confirm",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "deny",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "discard_batch",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "greet",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "harvest_readiness",
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "help",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "impact_query",
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "list_batches",
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "log_observation",
+          "support": 11,
+          "precision": 1.0,
+          "recall": 0.9091,
+          "f1": 0.9524
+        },
+        {
+          "intent": "log_treatment",
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "notify",
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "print_label",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "record_harvest",
+          "support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "register_batch",
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "resolve_issue",
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "split_batch",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "trace_lineage",
+          "support": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "unknown",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      ]
+    },
+    {
+      "backend": "hybrid",
+      "dataset": "paraphrases",
+      "parser": "hybrid:openai",
+      "sources": {
+        "llm:openai(over-rule)": 8,
+        "llm:openai": 5,
+        "rule": 11
+      },
+      "utterances": 24,
+      "correct": 20,
+      "intent_accuracy": 0.8333,
+      "macro_f1": 0.7847,
+      "slot_accuracy": {
+        "batch_id": 1.0,
+        "seed_lot": 1.0,
+        "harvest_id": 1.0,
+        "weight_kg": 1.0,
+        "withholding_days": 1.0,
+        "window_days": 1.0
+      },
+      "slot_support": {
+        "batch_id": 11,
+        "seed_lot": 1,
+        "harvest_id": 2,
+        "weight_kg": 1,
+        "withholding_days": 1,
+        "window_days": 2
+      },
+      "latency_ms_p50": 4548.906,
+      "latency_ms_p90": 13140.83,
+      "latency_ms_max": 17416.655,
+      "llm_calls": 13,
+      "errors": [
+        [
+          "the root rot on BAS-0001 is sorted, we swapped the reservoir",
+          "resolve_issue",
+          "log_observation",
+          "rule"
+        ],
+        [
+          "any readings gone bad in the past week?",
+          "impact_query",
+          "batch_status",
+          "rule"
+        ],
+        [
+          "which racks had EC trouble over the last 14 days",
+          "impact_query",
+          "batch_status",
+          "rule"
+        ],
+        [
+          "yep go for it",
+          "confirm",
+          "unknown",
+          "llm:openai"
+        ]
+      ],
+      "per_intent": [
+        {
+          "intent": "batch_status",
+          "support": 2,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667
+        },
+        {
+          "intent": "confirm",
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "intent": "deny",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "discard_batch",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "harvest_readiness",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "impact_query",
+          "support": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "intent": "list_batches",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "log_observation",
+          "support": 4,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8889
+        },
+        {
+          "intent": "log_treatment",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "notify",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "print_label",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "record_harvest",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "register_batch",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "resolve_issue",
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "intent": "split_batch",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "trace_lineage",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      ]
+    },
+    {
+      "backend": "openai",
+      "dataset": "canonical",
+      "parser": "llm:openai",
+      "sources": {
+        "llm:openai(over-rule)": 9,
+        "llm:openai": 52,
+        "rule-fallback": 1,
+        "rule(llm-unsure)": 4
+      },
+      "utterances": 66,
+      "correct": 58,
+      "intent_accuracy": 0.8788,
+      "macro_f1": 0.9033,
+      "slot_accuracy": {
+        "batch_id": 1.0,
+        "seed_lot": 1.0,
+        "weight_kg": 1.0,
+        "readings": 0.8571,
+        "product": 1.0,
+        "withholding_days": 1.0,
+        "window_days": 1.0
+      },
+      "slot_support": {
+        "batch_id": 33,
+        "seed_lot": 3,
+        "weight_kg": 5,
+        "readings": 7,
+        "product": 3,
+        "withholding_days": 2,
+        "window_days": 3
+      },
+      "latency_ms_p50": 9745.972,
+      "latency_ms_p90": 19471.31,
+      "latency_ms_max": 28318.771,
+      "llm_calls": 66,
+      "errors": [
+        [
+          "H-LET-0004-01",
+          "trace_lineage",
+          "log_observation",
+          "llm:openai(over-rule)"
+        ],
+        [
+          "latest readings for SPI-0001",
+          "batch_status",
+          "log_observation",
+          "llm:openai(over-rule)"
+        ],
+        [
+          "LET-0001?",
+          "batch_status",
+          "log_observation",
+          "llm:openai(over-rule)"
+        ],
+        [
+          "what's the last EC on it",
+          "batch_status",
+          "log_observation",
+          "llm:openai(over-rule)"
+        ],
+        [
+          "which batches are on hold right now",
+          "list_batches",
+          "batch_status",
+          "llm:openai(over-rule)"
+        ],
+        [
+          "treated the aphids with neem oil",
+          "resolve_issue",
+          "log_treatment",
+          "llm:openai(over-rule)"
+        ],
+        [
+          "transplant LET-0004 into rack F1 and rack F2",
+          "split_batch",
+          "log_observation",
+          "llm:openai(over-rule)"
+        ],
+        [
+          "alert QA that BAS-0002 was discarded",
+          "notify",
+          "discard_batch",
+          "llm:openai(over-rule)"
+        ]
+      ],
+      "per_intent": [
+        {
+          "intent": "batch_status",
+          "support": 6,
+          "precision": 0.75,
+          "recall": 0.5,
+          "f1": 0.6
+        },
+        {
+          "intent": "confirm",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "deny",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "discard_batch",
+          "support": 2,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        {
+          "intent": "greet",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "harvest_readiness",
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "help",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "impact_query",
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "list_batches",
+          "support": 4,
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571
+        },
+        {
+          "intent": "log_observation",
+          "support": 11,
+          "precision": 0.6875,
+          "recall": 1.0,
+          "f1": 0.8148
+        },
+        {
+          "intent": "log_treatment",
+          "support": 3,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571
+        },
+        {
+          "intent": "notify",
+          "support": 3,
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8
+        },
+        {
+          "intent": "print_label",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "record_harvest",
+          "support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "register_batch",
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "resolve_issue",
+          "support": 4,
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571
+        },
+        {
+          "intent": "split_batch",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667
+        },
+        {
+          "intent": "trace_lineage",
+          "support": 6,
+          "precision": 1.0,
+          "recall": 0.8333,
+          "f1": 0.9091
+        },
+        {
+          "intent": "unknown",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      ]
+    },
+    {
+      "backend": "openai",
+      "dataset": "paraphrases",
+      "parser": "llm:openai",
+      "sources": {
+        "llm:openai(over-rule)": 12,
+        "llm:openai": 12
+      },
+      "utterances": 24,
+      "correct": 22,
+      "intent_accuracy": 0.9167,
+      "macro_f1": 0.9042,
+      "slot_accuracy": {
+        "batch_id": 1.0,
+        "seed_lot": 1.0,
+        "harvest_id": 1.0,
+        "weight_kg": 1.0,
+        "withholding_days": 1.0,
+        "window_days": 1.0
+      },
+      "slot_support": {
+        "batch_id": 11,
+        "seed_lot": 1,
+        "harvest_id": 2,
+        "weight_kg": 1,
+        "withholding_days": 1,
+        "window_days": 2
+      },
+      "latency_ms_p50": 6869.618,
+      "latency_ms_p90": 10398.034,
+      "latency_ms_max": 12458.852,
+      "llm_calls": 24,
+      "errors": [
+        [
+          "yep go for it",
+          "confirm",
+          "unknown",
+          "llm:openai"
+        ],
+        [
+          "how is the kale doing",
+          "batch_status",
+          "harvest_readiness",
+          "llm:openai(over-rule)"
+        ]
+      ],
+      "per_intent": [
+        {
+          "intent": "batch_status",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667
+        },
+        {
+          "intent": "confirm",
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        {
+          "intent": "deny",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "discard_batch",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "harvest_readiness",
+          "support": 2,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        {
+          "intent": "impact_query",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "list_batches",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "log_observation",
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "log_treatment",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "notify",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "print_label",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "record_harvest",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "register_batch",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "resolve_issue",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "split_batch",
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "intent": "trace_lineage",
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      ]
+    }
+  ]
+}

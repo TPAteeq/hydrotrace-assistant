@@ -1,0 +1,45 @@
+{
+  "group": "52",
+  "date": "11 December 2026",
+  "coordinator": "Mohammed Ateequddin",
+  "github_url": "https://github.com/TPAteeq/hydrotrace-assistant",
+  "stream_url": "[Microsoft Stream link]",
+  "members": [
+    {
+      "name": "Kothalanka Suketh",
+      "reg": "[Reg no.]",
+      "role": "Language understanding, rules and tools, NLU evaluation",
+      "module": "nlu/ (rule + hybrid LLM parser), responder.py, rules.py, tools.py, evaluate_nlu.py",
+      "timestamp": "[mm:ss-mm:ss]",
+      "demo": "Entity extraction, hybrid parser on local Ollama, harvest gate with withholding, impact query, three-mode evaluation",
+      "evidence": "6171748, 170649b, 66a7427, 217fa8b, 5358b79 (merged in PR #1); tests/test_nlu.py, tests/test_rules_tools.py, tests/test_live_ollama.py"
+    },
+    {
+      "name": "Kanakala Vighnesh",
+      "reg": "[Reg no.]",
+      "role": "Data layer, lineage, acceptance scenarios and CI",
+      "module": "db.py, repository.py, seed.py, run_scenarios.py, scenarios.json, ci.yml",
+      "timestamp": "[mm:ss-mm:ss]",
+      "demo": "Schema incl. treatments, savepoint transactions, lineage trace, scenario runner",
+      "evidence": "724ee80, 51db035, d581bd5, e69a71f, 01f833d, 4e7c9c7; tests/test_repository.py"
+    },
+    {
+      "name": "Mohammed Ateequddin (coordinator)",
+      "reg": "[Reg no.]",
+      "role": "Dialogue manager, interface and report",
+      "module": "dialogue.py, app.py, cli.py, build_report.py",
+      "timestamp": "[mm:ss-mm:ss]",
+      "demo": "Slot filling, clarification, context, approvals, question-vs-write guard, CLI",
+      "evidence": "6ece34a, 412525b, 44b2827, plus the report and evidence commit; tests/test_dialogue.py"
+    },
+    {
+      "name": "Pradhumn Singh",
+      "reg": "[Reg no.]",
+      "role": "No contribution received",
+      "module": "-",
+      "timestamp": "-",
+      "demo": "-",
+      "evidence": "-"
+    }
+  ]
+}
