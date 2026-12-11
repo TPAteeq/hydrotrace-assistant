@@ -49,6 +49,16 @@ CREATE TABLE IF NOT EXISTS harvests (
     created_at    TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS treatments (
+    treatment_id     INTEGER PRIMARY KEY AUTOINCREMENT,
+    batch_id         TEXT NOT NULL REFERENCES batches(batch_id),
+    applied_on       TEXT NOT NULL,
+    product          TEXT NOT NULL,
+    withholding_days INTEGER NOT NULL DEFAULT 0 CHECK (withholding_days >= 0),
+    note             TEXT,
+    created_at       TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS audit_log (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     ts          TEXT NOT NULL,
@@ -68,6 +78,8 @@ CREATE TABLE IF NOT EXISTS sessions (
 CREATE INDEX IF NOT EXISTS idx_obs_batch ON observations(batch_id);
 CREATE INDEX IF NOT EXISTS idx_harvest_batch ON harvests(batch_id);
 CREATE INDEX IF NOT EXISTS idx_batch_parent ON batches(parent_batch_id);
+CREATE INDEX IF NOT EXISTS idx_treat_batch ON treatments(batch_id);
+CREATE INDEX IF NOT EXISTS idx_obs_severity ON observations(severity, observed_on);
 """
 
 

@@ -43,6 +43,9 @@ ISSUES = [("BAS-0001", 2, "root rot")]
 
 HARVESTS = [("LET-0004", 3, 3.1), ("SPI-0001", 10, 5.6)]
 
+# batch, days ago, product, withholding days. LET-0005 is mature but inside its interval.
+TREATMENTS = [("LET-0005", 3, "neem oil", 7)]
+
 STATUS_OVERRIDES = {"LET-0003": "SPLIT", "BAS-0001": "ON_HOLD", "SPI-0001": "CLOSED"}
 
 
@@ -63,6 +66,8 @@ def seed_demo(repo: Repository, today: date) -> None:
         repo.add_observation(batch_id, ago(days), "issue", rules.classify_issue(note), note=note)
     for batch_id, days, weight in HARVESTS:
         repo.add_harvest(batch_id, ago(days), weight)
+    for batch_id, days, product, hold in TREATMENTS:
+        repo.add_treatment(batch_id, ago(days), product, hold)
 
 
 def reset_demo(repo: Repository, today: date) -> None:

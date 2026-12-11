@@ -68,7 +68,8 @@ class Repository:
 
     def clear_all(self) -> None:
         with self.transaction():
-            for table in ("audit_log", "sessions", "harvests", "observations", "batches", "seed_lots"):
+            for table in ("audit_log", "sessions", "harvests", "treatments", "observations", "batches",
+                          "seed_lots"):
                 self.conn.execute("DELETE FROM %s" % table)
 
     # seed lots
@@ -209,6 +210,52 @@ class Repository:
         with self.transaction():
             cur = self.conn.execute(sql, args)
         return cur.rowcount
+
+    def flagged_observations(self, since: Optional[str] = None, until: Optional[str] = None,
+                             location: Optional[str] = None, kind: Optional[str] = None,
+                             batch_id: Optional[str] = None) -> List[Dict[str, Any]]:
+        """WARN and CRITICAL observations in a date window, joined with the batch they sit on.
+
+        Used by the impact query: "which batches had readings out of range last week?".
+        """
+        sql = ("SELECT o.*, b.crop, b.location, b.status AS batch_status FROM observations o"
+               " JOIN batches b ON b.batch_id = o.batch_id"
+               " WHERE o.severity IN ('WARN', 'CRITICAL')")
+        args = []  # type: List[Any]
+        if since:
+            sql += " AND o.observed_on >= ?"
+            args.append(since)
+        if until:
+            sql += " AND o.observed_on <= ?"
+            args.append(until)
+        if location:
+            sql += " AND lower(b.location) = lower(?)"
+            args.append(location)
+        if kind:
+            sql += " AND o.kind = ?"
+            args.append(kind)
+        if batch_id:
+            sql += " AND o.batch_id = ?"
+            args.append(batch_id)
+        sql += " ORDER BY o.observed_on DESC, o.obs_id DESC"
+        return [dict(r) for r in self.conn.execute(sql, args)]
+
+    # treatments
+
+    def add_treatment(self, batch_id: str, applied_on: str, product: str,
+                      withholding_days: int = 0, note: str = "") -> int:
+        with self.transaction():
+            cur = self.conn.execute(
+                "INSERT INTO treatments (batch_id, applied_on, product, withholding_days, note, created_at)"
+                " VALUES (?, ?, ?, ?, ?, ?)",
+                (batch_id, applied_on, product, int(withholding_days), note, _now()),
+            )
+        return int(cur.lastrowid)
+
+    def treatments_for_batch(self, batch_id: str) -> List[Dict[str, Any]]:
+        return [dict(r) for r in self.conn.execute(
+            "SELECT * FROM treatments WHERE batch_id = ? ORDER BY applied_on DESC, treatment_id DESC",
+            (batch_id,))]
 
     # harvests
 
