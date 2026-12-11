@@ -1,0 +1,24 @@
+{"text": "LET-0002 can go in the bin, it is beyond saving", "intent": "discard_batch", "slots": {"batch_id": "LET-0002"}}
+{"text": "we pulled 3.5 kg off LET-0001 this morning", "intent": "record_harvest", "slots": {"batch_id": "LET-0001", "weight_kg": 3.5}}
+{"text": "is LET-0002 good to go for cutting?", "intent": "harvest_readiness", "slots": {"batch_id": "LET-0002"}}
+{"text": "what seed lot did H-LET-0004-01 start from", "intent": "trace_lineage", "slots": {"harvest_id": "H-LET-0004-01"}}
+{"text": "give me the rundown on BAS-0001", "intent": "batch_status", "slots": {"batch_id": "BAS-0001"}}
+{"text": "how many batches do we have growing right now", "intent": "list_batches", "slots": {}}
+{"text": "the root rot on BAS-0001 is sorted, we swapped the reservoir", "intent": "resolve_issue", "slots": {"batch_id": "BAS-0001"}}
+{"text": "LET-0001 needs to be divided between Rack E3 and Rack E4", "intent": "split_batch", "slots": {"batch_id": "LET-0001"}}
+{"text": "let the shift lead know that the Rack A1 pump is leaking", "intent": "notify", "slots": {}}
+{"text": "get a label out for H-LET-0004-01", "intent": "print_label", "slots": {"harvest_id": "H-LET-0004-01"}}
+{"text": "the lettuce in Rack A1 got a dose of neem oil today, 7 day withholding", "intent": "log_treatment", "slots": {"withholding_days": 7}}
+{"text": "any readings gone bad in the past week?", "intent": "impact_query", "slots": {"window_days": 7}}
+{"text": "which racks had EC trouble over the last 14 days", "intent": "impact_query", "slots": {"window_days": 14}}
+{"text": "I think the basil in Rack B1 has aphids", "intent": "log_observation", "slots": {}}
+{"text": "temperature in LET-0001 hit 31 this afternoon", "intent": "log_observation", "slots": {"batch_id": "LET-0001"}}
+{"text": "we started a fresh batch of spinach off SL-1004 in Rack C2", "intent": "register_batch", "slots": {"seed_lot": "SL-1004"}}
+{"text": "BAS-0002 is a write off, the recall notice came through", "intent": "discard_batch", "slots": {"batch_id": "BAS-0002"}}
+{"text": "could you check whether LET-0001 is harvestable", "intent": "harvest_readiness", "slots": {"batch_id": "LET-0001"}}
+{"text": "remind me where LET-0005 originally came from", "intent": "trace_lineage", "slots": {"batch_id": "LET-0005"}}
+{"text": "nothing to report on LET-0002, roots look clean", "intent": "log_observation", "slots": {"batch_id": "LET-0002"}}
+{"text": "cancel that", "intent": "deny", "slots": {}}
+{"text": "yep go for it", "intent": "confirm", "slots": {}}
+{"text": "the humidity in rack A2 has been sitting around 85 percent", "intent": "log_observation", "slots": {}}
+{"text": "how is the kale doing", "intent": "batch_status", "slots": {}}

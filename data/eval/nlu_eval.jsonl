@@ -1,0 +1,66 @@
+{"text": "Morning pH check on LET-0004 came back 6.0", "intent": "log_observation", "slots": {"batch_id": "LET-0004", "readings": [["ph", 6.0]]}}
+{"text": "EC is 1.9 in BAS-0001", "intent": "log_observation", "slots": {"batch_id": "BAS-0001", "readings": [["ec", 1.9]]}}
+{"text": "water temp 27 degrees for SPI-0001", "intent": "log_observation", "slots": {"batch_id": "SPI-0001", "readings": [["temp", 27.0]]}}
+{"text": "humidity 82% in rack A2", "intent": "log_observation", "slots": {"readings": [["humidity", 82.0]]}}
+{"text": "noticed some tipburn on LET-0002", "intent": "log_observation", "slots": {"batch_id": "LET-0002"}}
+{"text": "there are thrips on the strawberries", "intent": "log_observation", "slots": {}}
+{"text": "roots look brown and slimy in BAS-0001, probably pythium", "intent": "log_observation", "slots": {"batch_id": "BAS-0001"}}
+{"text": "LET-0001 ph 5.8 ec 0.9", "intent": "log_observation", "slots": {"batch_id": "LET-0001", "readings": [["ph", 5.8], ["ec", 0.9]]}}
+{"text": "measured conductivity of 1200 uS/cm on LET 5", "intent": "log_observation", "slots": {"batch_id": "LET-0005", "readings": [["ec", 1.2]]}}
+{"text": "we found powdery mildew on kale", "intent": "log_observation", "slots": {}}
+{"text": "Record a reading: pH = 6.4, LET-0002", "intent": "log_observation", "slots": {"batch_id": "LET-0002", "readings": [["ph", 6.4]]}}
+{"text": "Picked 3.5kg off LET-0001", "intent": "record_harvest", "slots": {"batch_id": "LET-0001", "weight_kg": 3.5}}
+{"text": "harvest done on BAS-0001, 900 grams", "intent": "record_harvest", "slots": {"batch_id": "BAS-0001", "weight_kg": 0.9}}
+{"text": "we harvested LET-0004 yesterday, 2.2 kilos", "intent": "record_harvest", "slots": {"batch_id": "LET-0004", "weight_kg": 2.2}}
+{"text": "log a harvest of 4 lbs from LET-0005", "intent": "record_harvest", "slots": {"batch_id": "LET-0005", "weight_kg": 1.814}}
+{"text": "harvesting the lettuce in rack A1 now, 5 kg", "intent": "record_harvest", "slots": {"weight_kg": 5.0}}
+{"text": "is the basil ready to cut?", "intent": "harvest_readiness", "slots": {}}
+{"text": "can we harvest LET-0005 today", "intent": "harvest_readiness", "slots": {"batch_id": "LET-0005"}}
+{"text": "ok to harvest BAS-0002?", "intent": "harvest_readiness", "slots": {"batch_id": "BAS-0002"}}
+{"text": "is LET-0001 harvestable yet", "intent": "harvest_readiness", "slots": {"batch_id": "LET-0001"}}
+{"text": "which seed lot did H-SPI-0001-01 come from", "intent": "trace_lineage", "slots": {}}
+{"text": "show me the lineage of LET-0004", "intent": "trace_lineage", "slots": {"batch_id": "LET-0004"}}
+{"text": "trace H-LET-0004-01", "intent": "trace_lineage", "slots": {}}
+{"text": "what's the origin of batch LET-0005?", "intent": "trace_lineage", "slots": {"batch_id": "LET-0005"}}
+{"text": "provenance for H-BAS-0001-01 please", "intent": "trace_lineage", "slots": {}}
+{"text": "H-LET-0004-01", "intent": "trace_lineage", "slots": {}}
+{"text": "how is BAS-0001 doing", "intent": "batch_status", "slots": {"batch_id": "BAS-0001"}}
+{"text": "status of LET-0003", "intent": "batch_status", "slots": {"batch_id": "LET-0003"}}
+{"text": "show LET-0002 history", "intent": "batch_status", "slots": {"batch_id": "LET-0002"}}
+{"text": "latest readings for SPI-0001", "intent": "batch_status", "slots": {"batch_id": "SPI-0001"}}
+{"text": "LET-0001?", "intent": "batch_status", "slots": {"batch_id": "LET-0001"}}
+{"text": "what's the last EC on it", "intent": "batch_status", "slots": {}}
+{"text": "list all batches", "intent": "list_batches", "slots": {}}
+{"text": "which batches are on hold right now", "intent": "list_batches", "slots": {}}
+{"text": "any batches in rack B?", "intent": "list_batches", "slots": {}}
+{"text": "show me all lettuce", "intent": "list_batches", "slots": {}}
+{"text": "started a new batch of basil from SL-1002 in Rack B2", "intent": "register_batch", "slots": {"seed_lot": "SL-1002"}}
+{"text": "register a spinach batch, seed lot SL-1004, zone C3", "intent": "register_batch", "slots": {"seed_lot": "SL-1004"}}
+{"text": "I sowed kale today", "intent": "register_batch", "slots": {}}
+{"text": "planted new lettuce in rack A6 from SL-1003", "intent": "register_batch", "slots": {"seed_lot": "SL-1003"}}
+{"text": "root rot on BAS-0001 is fixed, we swapped the reservoir", "intent": "resolve_issue", "slots": {"batch_id": "BAS-0001"}}
+{"text": "lift the hold on LET-0001", "intent": "resolve_issue", "slots": {"batch_id": "LET-0001"}}
+{"text": "treated the aphids with neem oil", "intent": "resolve_issue", "slots": {}}
+{"text": "issue cleared on LET-0001 after pH correction", "intent": "resolve_issue", "slots": {"batch_id": "LET-0001"}}
+{"text": "transplant LET-0004 into rack F1 and rack F2", "intent": "split_batch", "slots": {"batch_id": "LET-0004"}}
+{"text": "divide BAS-0001 between zone G1 and zone G2", "intent": "split_batch", "slots": {"batch_id": "BAS-0001"}}
+{"text": "throw out BAS-0002, it's from the recalled lot", "intent": "discard_batch", "slots": {"batch_id": "BAS-0002"}}
+{"text": "write off LET-0002 due to contamination", "intent": "discard_batch", "slots": {"batch_id": "LET-0002"}}
+{"text": "ping the supervisor about the recall", "intent": "notify", "slots": {}}
+{"text": "alert QA that BAS-0002 was discarded", "intent": "notify", "slots": {}}
+{"text": "let the grower know LET-0001 is on hold", "intent": "notify", "slots": {}}
+{"text": "print the label for H-LET-0004-01", "intent": "print_label", "slots": {}}
+{"text": "can you print a label", "intent": "print_label", "slots": {}}
+{"text": "yep", "intent": "confirm", "slots": {}}
+{"text": "go ahead", "intent": "confirm", "slots": {}}
+{"text": "nope", "intent": "deny", "slots": {}}
+{"text": "never mind", "intent": "deny", "slots": {}}
+{"text": "hello", "intent": "greet", "slots": {}}
+{"text": "what can you do?", "intent": "help", "slots": {}}
+{"text": "order pizza for the team", "intent": "unknown", "slots": {}}
+{"text": "sprayed LET-0001 with neem oil today, 7 day withholding", "intent": "log_treatment", "slots": {"batch_id": "LET-0001", "product": "neem oil", "withholding_days": 7}}
+{"text": "applied potassium bicarbonate to BAS-0001 yesterday", "intent": "log_treatment", "slots": {"batch_id": "BAS-0001", "product": "potassium bicarbonate"}}
+{"text": "dosed LET-0002 with hydrogen peroxide, withholding period 2 days", "intent": "log_treatment", "slots": {"batch_id": "LET-0002", "product": "hydrogen peroxide", "withholding_days": 2}}
+{"text": "which batches had readings out of range in the last 10 days?", "intent": "impact_query", "slots": {"window_days": 10}}
+{"text": "any pH excursions in Rack A3 this month?", "intent": "impact_query", "slots": {"window_days": 30}}
+{"text": "what was flagged on LET-0004 last week", "intent": "impact_query", "slots": {"batch_id": "LET-0004", "window_days": 7}}
