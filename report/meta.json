@@ -10,7 +10,7 @@
       "reg": "2025aa05204",
       "role": "Language understanding, rules and tools, NLU evaluation",
       "module": "nlu/ (rule + hybrid LLM parser), responder.py, rules.py, tools.py, evaluate_nlu.py",
-      "timestamp": "[mm:ss-mm:ss]",
+      "timestamp": "05:34-11:26",
       "demo": "Entity extraction, hybrid parser on local Ollama, harvest gate with withholding, impact query, three-mode evaluation",
       "evidence": "6171748, 170649b, 66a7427, 217fa8b, 5358b79 (merged in PR #1); tests/test_nlu.py, tests/test_rules_tools.py, tests/test_live_ollama.py"
     },
@@ -19,7 +19,7 @@
       "reg": "2025ab05037",
       "role": "Data layer, lineage, acceptance scenarios and CI",
       "module": "db.py, repository.py, seed.py, run_scenarios.py, scenarios.json, ci.yml",
-      "timestamp": "[mm:ss-mm:ss]",
+      "timestamp": "02:07-05:34",
       "demo": "Schema incl. treatments, savepoint transactions, lineage trace, scenario runner",
       "evidence": "724ee80, 51db035, d581bd5, e69a71f, 01f833d, 4e7c9c7; tests/test_repository.py"
     },
@@ -28,7 +28,7 @@
       "reg": "2025ab05144",
       "role": "Dialogue manager, interface and report",
       "module": "dialogue.py, app.py, cli.py, build_report.py",
-      "timestamp": "[mm:ss-mm:ss]",
+      "timestamp": "00:00-02:07, 11:26-15:06",
       "demo": "Slot filling, clarification, context, approvals, question-vs-write guard, CLI",
       "evidence": "6ece34a, 412525b, 44b2827, plus the report and evidence commit; tests/test_dialogue.py"
     },
