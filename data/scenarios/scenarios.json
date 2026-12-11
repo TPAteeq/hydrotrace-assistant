@@ -1,0 +1,166 @@
+[
+  {
+    "id": "UC1", "type": "scenario", "title": "Register a new batch through slot filling",
+    "goal": "Missing location is asked for once; crop and seed lot are not asked again.",
+    "turns": [
+      {"user": "We sowed a new kale batch from seed lot SL-1006 today", "asked": "location", "status": []},
+      {"user": "Rack D1, NFT channel", "status": ["SUCCESS"], "contains": ["KAL-0001", "SL-1006", "Rack D1"]}
+    ],
+    "checks": [
+      {"sql": "SELECT seed_lot FROM batches WHERE batch_id='KAL-0001'", "equals": "SL-1006"}
+    ]
+  },
+  {
+    "id": "UC2", "type": "multi-turn", "title": "Out-of-range reading triggers a hold, follow-up uses context",
+    "goal": "Turn 2 says 'it' and the assistant knows it means LET-0001 without being told again.",
+    "turns": [
+      {"user": "pH 7.4 and EC 1.1 on LET-0001", "status": ["SUCCESS", "SUCCESS"], "contains": ["CRITICAL", "ON HOLD"]},
+      {"user": "can I harvest it?", "contains": ["LET-0001 is not ready", "pH 7.4"], "status": ["SUCCESS"]}
+    ],
+    "checks": [
+      {"sql": "SELECT status FROM batches WHERE batch_id='LET-0001'", "equals": "ON_HOLD"}
+    ]
+  },
+  {
+    "id": "UC3", "type": "multi-turn", "title": "Ambiguous crop reference, clarification, then context reuse",
+    "goal": "Four lettuce batches match, so the assistant asks which one and then remembers the answer.",
+    "turns": [
+      {"user": "log pH 6.2 for the lettuce", "asked": "batch_id", "contains": ["Which one"], "status": []},
+      {"user": "the second one", "status": ["SUCCESS"], "contains": ["LET-0002"]},
+      {"user": "and EC 1.0 as well", "status": ["SUCCESS"], "contains": ["Using LET-0002", "EC 1"]},
+      {"user": "what about its pH history?", "contains": ["LET-0002", "pH 6.2", "pH 5.9"], "status": ["SUCCESS"]}
+    ],
+    "checks": [
+      {"sql": "SELECT COUNT(*) FROM observations WHERE batch_id='LET-0002'", "equals": 3}
+    ]
+  },
+  {
+    "id": "UC4", "type": "multi-turn", "title": "Harvest blocked by an open issue, issue resolved with approval, harvest recorded",
+    "goal": "The block is honest (nothing saved). Lifting the hold needs a yes. The later harvest succeeds without repeating the batch ID.",
+    "turns": [
+      {"user": "harvested 2 kg of basil from BAS-0001", "status": ["BLOCKED"], "contains": ["NOT recorded", "root rot"]},
+      {"user": "resolved it by replacing the reservoir and trimming the roots", "status": ["PENDING_APPROVAL"], "contains": ["lift the hold"]},
+      {"user": "yes", "status": ["SUCCESS"], "contains": ["hold is lifted"]},
+      {"user": "now record a harvest of 2 kg from it", "status": ["SUCCESS"], "contains": ["H-BAS-0001-01"]}
+    ],
+    "checks": [
+      {"sql": "SELECT weight_kg FROM harvests WHERE harvest_id='H-BAS-0001-01'", "equals": 2.0}
+    ]
+  },
+  {
+    "id": "UC5", "type": "scenario", "title": "Trace a harvest back to its seed lot",
+    "goal": "Harvest to child batch to parent batch to seed lot, with flagged readings listed.",
+    "turns": [
+      {"user": "where did H-LET-0004-01 come from?", "contains": ["LET-0004", "split from LET-0003", "SL-1001", "EC 1.5"], "status": ["SUCCESS"]}
+    ],
+    "checks": []
+  },
+  {
+    "id": "UC6", "type": "scenario", "title": "Split a batch with an incomplete request",
+    "goal": "Only one destination given, so the assistant asks for the rest and keeps the first.",
+    "turns": [
+      {"user": "split LET-0005 into Rack E1", "asked": "locations", "contains": ["I only got Rack E1"], "status": []},
+      {"user": "and Rack E2", "status": ["SUCCESS"], "contains": ["LET-0006 at Rack E1", "LET-0007 at Rack E2"]}
+    ],
+    "checks": [
+      {"sql": "SELECT COUNT(*) FROM batches WHERE parent_batch_id='LET-0005'", "equals": 2}
+    ]
+  },
+  {
+    "id": "UC7", "type": "scenario", "title": "Discard needs explicit approval",
+    "goal": "The batch is only discarded after 'yes'. Before that the status is PENDING_APPROVAL.",
+    "turns": [
+      {"user": "discard BAS-0002", "asked": "reason", "status": []},
+      {"user": "seed lot SL-1005 was recalled by the supplier", "status": ["PENDING_APPROVAL"]},
+      {"user": "yes", "status": ["SUCCESS"], "contains": ["DISCARDED"]}
+    ],
+    "checks": [
+      {"sql": "SELECT status FROM batches WHERE batch_id='BAS-0002'", "equals": "DISCARDED"}
+    ]
+  },
+  {
+    "id": "UC8", "type": "multi-turn", "title": "Treatment with a withholding period blocks the harvest",
+    "goal": "A sprayed product keeps the batch out of the harvest until its pre-harvest interval has passed; a bare product answer fills the open treatment frame.",
+    "turns": [
+      {"user": "harvested 1.5 kg from LET-0005", "status": ["BLOCKED"], "contains": ["NOT recorded", "neem oil", "2026-12-14"]},
+      {"user": "sprayed LET-0001 with neem oil today, 7 day withholding", "status": ["SUCCESS"], "contains": ["treatment #", "2026-12-17"]},
+      {"user": "can I harvest it?", "status": ["SUCCESS"], "contains": ["Using LET-0001", "not ready", "neem oil"]},
+      {"user": "dosed it", "asked": "product", "status": []},
+      {"user": "potassium bicarbonate, 3 day withholding", "status": ["SUCCESS"], "contains": ["potassium bicarbonate", "3 days"]}
+    ],
+    "checks": [
+      {"sql": "SELECT COUNT(*) FROM treatments WHERE batch_id='LET-0001'", "equals": 2},
+      {"sql": "SELECT COUNT(*) FROM harvests WHERE batch_id='LET-0005'", "equals": 0}
+    ]
+  },
+  {
+    "id": "UC9", "type": "scenario", "title": "Impact query over out-of-range observations",
+    "goal": "Which batches had WARN or CRITICAL observations in a window, optionally narrowed to a rack and a reading kind. Nothing is written.",
+    "turns": [
+      {"user": "which batches had readings out of range in the last 14 days?", "status": ["SUCCESS"], "contains": ["LET-0004", "EC 1.5", "BAS-0001", "root rot", "Batches affected"]},
+      {"user": "any pH excursions in Rack A3 this month?", "status": ["SUCCESS"], "contains": ["No WARN or CRITICAL", "Rack A3", "pH"]}
+    ],
+    "checks": [
+      {"sql": "SELECT COUNT(*) FROM audit_log WHERE action='impact_query'", "equals": 0}
+    ]
+  },
+  {
+    "id": "NEG1", "type": "negative", "title": "Physically impossible reading",
+    "goal": "pH 25 is rejected and nothing is stored.",
+    "turns": [
+      {"user": "pH 25 on LET-0002", "status": ["BLOCKED"], "contains": ["plausible"]}
+    ],
+    "checks": [
+      {"sql": "SELECT COUNT(*) FROM observations WHERE batch_id='LET-0002' AND value=25", "equals": 0}
+    ]
+  },
+  {
+    "id": "NEG2", "type": "negative", "title": "Unknown batch ID, then recovery",
+    "goal": "No crash and no guess. The assistant keeps the weight and asks for the right batch.",
+    "turns": [
+      {"user": "harvested 3 kg from LET-0042", "asked": "batch_id", "contains": ["can't find batch LET-0042"], "status": []},
+      {"user": "sorry, LET-0001", "status": ["SUCCESS"], "contains": ["3 kg from LET-0001"]}
+    ],
+    "checks": [
+      {"sql": "SELECT COUNT(*) FROM harvests WHERE batch_id='LET-0001'", "equals": 1}
+    ]
+  },
+  {
+    "id": "NEG3", "type": "negative", "title": "Label printer unavailable",
+    "goal": "The tool failure is reported as FAILED and never as printed.",
+    "turns": [
+      {"user": "print label for H-LET-0004-01", "status": ["FAILED"], "contains": ["no label was printed"]}
+    ],
+    "checks": [
+      {"sql": "SELECT status FROM audit_log WHERE action='print_label' ORDER BY id DESC LIMIT 1", "equals": "FAILED"}
+    ]
+  },
+  {
+    "id": "NEG4", "type": "negative", "title": "Recalled seed lot blocks harvest",
+    "goal": "Readiness check explains why; forcing the harvest is still blocked.",
+    "turns": [
+      {"user": "can I harvest BAS-0002?", "contains": ["recalled"], "status": ["SUCCESS"]},
+      {"user": "harvest 1.5 kg from it anyway", "status": ["BLOCKED"], "contains": ["recalled"]}
+    ],
+    "checks": [
+      {"sql": "SELECT COUNT(*) FROM harvests WHERE batch_id='BAS-0002'", "equals": 0}
+    ]
+  },
+  {
+    "id": "NEG5", "type": "edge", "title": "Empty and nonsense input",
+    "goal": "Helpful fallback text, no crash, no action.",
+    "turns": [
+      {"user": "", "contains": ["didn't get any text"], "status": []},
+      {"user": "asdf qwerty", "contains": ["couldn't work out"], "status": []}
+    ],
+    "checks": []
+  },
+  {
+    "id": "NEG6", "type": "edge", "title": "Notification is simulated, not sent",
+    "goal": "The reply is tagged SIMULATED and says nothing was sent.",
+    "turns": [
+      {"user": "notify the shift lead that BAS-0001 is on hold for root rot", "status": ["SIMULATED"], "contains": ["nothing was actually sent"]}
+    ],
+    "checks": []
+  }
+]
