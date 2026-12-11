@@ -1,1 +1,1 @@
-249 passed in 5.84s
+249 passed in 3.45s

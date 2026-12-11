@@ -7,7 +7,7 @@
   "members": [
     {
       "name": "Kothalanka Suketh",
-      "reg": "[Reg no.]",
+      "reg": "2025aa05204",
       "role": "Language understanding, rules and tools, NLU evaluation",
       "module": "nlu/ (rule + hybrid LLM parser), responder.py, rules.py, tools.py, evaluate_nlu.py",
       "timestamp": "[mm:ss-mm:ss]",
