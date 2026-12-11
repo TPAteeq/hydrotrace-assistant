@@ -145,6 +145,8 @@ class Repository:
         parent = self.get_batch(batch_id)
         if parent is None:
             raise KeyError(batch_id)
+        if len(locations) < 2:
+            raise ValueError("a split needs at least two destination locations")
         new_ids = []  # type: List[str]
         prefix = CROP_CODES.get(parent["crop"], parent["crop"][:3].upper())
         with self.transaction():
@@ -166,6 +168,8 @@ class Repository:
 
     def add_observation(self, batch_id: str, observed_on: str, kind: str, severity: str,
                         value: Optional[float] = None, unit: str = "", note: str = "") -> int:
+        if self.get_batch(batch_id) is None:
+            raise KeyError(batch_id)
         with self.transaction():
             cur = self.conn.execute(
                 "INSERT INTO observations (batch_id, observed_on, kind, value, unit, note, severity,"
@@ -209,10 +213,16 @@ class Repository:
     # harvests
 
     def add_harvest(self, batch_id: str, harvested_on: str, weight_kg: float) -> str:
+        if self.get_batch(batch_id) is None:
+            raise KeyError(batch_id)
         with self.transaction():
-            count = self.conn.execute(
-                "SELECT COUNT(*) FROM harvests WHERE batch_id = ?", (batch_id,)).fetchone()[0]
-            harvest_id = "H-%s-%02d" % (batch_id, count + 1)
+            # Next number after the highest existing one, so IDs stay unique even if a row is ever removed.
+            prefix = "H-%s-" % batch_id
+            rows = self.conn.execute(
+                "SELECT harvest_id FROM harvests WHERE batch_id = ?", (batch_id,)).fetchall()
+            numbers = [int(r["harvest_id"][len(prefix):]) for r in rows
+                       if r["harvest_id"][len(prefix):].isdigit()]
+            harvest_id = "%s%02d" % (prefix, max(numbers, default=0) + 1)
             self.conn.execute(
                 "INSERT INTO harvests VALUES (?, ?, ?, ?, ?)",
                 (harvest_id, batch_id, harvested_on, weight_kg, _now()),

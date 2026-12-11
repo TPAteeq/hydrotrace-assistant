@@ -173,3 +173,29 @@ def test_clear_all_empties_every_table(app):
     app.repo.clear_all()
     for table in ("seed_lots", "batches", "observations", "harvests", "audit_log", "sessions"):
         assert _count(app.conn, table) == 0
+
+
+# input checks at the repository level
+
+
+def test_split_needs_at_least_two_locations(app):
+    with pytest.raises(ValueError):
+        app.repo.split_batch("LET-0001", [])
+    with pytest.raises(ValueError):
+        app.repo.split_batch("LET-0001", ["Rack E1"])
+    assert app.repo.get_batch("LET-0001")["status"] == "ACTIVE"
+    assert app.repo.children("LET-0001") == []
+
+
+def test_unknown_batch_gives_a_clear_error_for_harvests_and_observations(app):
+    with pytest.raises(KeyError):
+        app.repo.add_harvest("LET-9999", "2026-12-10", 1.0)
+    with pytest.raises(KeyError):
+        app.repo.add_observation("LET-9999", "2026-12-10", "ph", "OK", value=6.0)
+    assert _count(app.conn, "harvests") == 2
+
+
+def test_harvest_id_does_not_repeat_after_a_gap(app):
+    app.repo.add_harvest("LET-0004", "2026-12-09", 1.0)          # H-LET-0004-02
+    app.conn.execute("DELETE FROM harvests WHERE harvest_id = 'H-LET-0004-01'")
+    assert app.repo.add_harvest("LET-0004", "2026-12-10", 1.0) == "H-LET-0004-03"
