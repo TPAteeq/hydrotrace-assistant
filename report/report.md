@@ -184,9 +184,21 @@ python scripts/run_scenarios.py --repeats 5
 python scripts/evaluate_nlu.py --backends rule,hybrid,openai
 ```
 
-The brief asks for development and testing on BITS Prayogshala. It was not available when we produced the final evidence, so the commands below were run on a team member's laptop (macOS, Python 3.9, Ollama with qwen2.5:3b). The terminal images are rendered from the commands' real output, with the typed inputs shown after each `you>` prompt. Kanakala Vighnesh's segment of the video (02:07 to 05:34) runs the repository tests and the scenario runner in JupyterLab on BITS Prayogshala. Kanakala Vighnesh's segment of the video (02:07 to 05:34) runs the repository tests and the scenario runner in JupyterLab on BITS Prayogshala.
+The brief asks for development and testing on BITS Prayogshala. It was not available when we produced the final evidence, so the commands below were run on a team member's laptop (macOS, Python 3.9, Ollama with qwen2.5:3b). The terminal images are rendered from the commands' real output, with the typed inputs shown after each `you>` prompt. Kanakala Vighnesh's segment of the video (02:07 to 05:34) runs the repository tests and the scenario runner in JupyterLab on BITS Prayogshala.
 
 [[screenshot:startup.png|Application startup on a team member's laptop (`python -m hydrotrace --seed`, hybrid parser with qwen2.5:3b)]]
+
+**Runs on BITS Prayogshala.** Kanakala Vighnesh cloned the repository into a Prayogshala JupyterLab workspace (Linux, Python 3.12.3), installed `requirements.txt` and ran the data-layer tests, a trace-back, the scenario runner and a direct constraint check. These screenshots were taken at 19:05 on 11 December 2026, before commit 44b2827 (19:13) added dialogue support for treatments and the impact query. At that point UC8 and UC9 failed in the scenario runner (13 of 15 passing), and the runner counted 5 turns where an expected SUCCESS was missing. The same runner on the final commit passes 15 of 15 with no false success claims (section 6.2).
+
+[[screenshot:prayogshala_tests_trace.png|BITS Prayogshala: setup, `tests/test_repository.py` (20 passed) and a trace-back from H-LET-0004-01 to its seed lot]]
+
+[[screenshot:prayogshala_scenarios_early.png|BITS Prayogshala at 19:05, on the commit before UC8/UC9 dialogue support: trace-back, a blocked split and the scenario runner (13 of 15)]]
+
+[[screenshot:prayogshala_db_schema.png|BITS Prayogshala: `db.py` schema (audit log, sessions, indexes) and `connect()` with foreign keys on]]
+
+[[screenshot:prayogshala_repository.png|BITS Prayogshala: `Repository.transaction()` with nested savepoints and rollback]]
+
+[[screenshot:prayogshala_scenarios_json.png|BITS Prayogshala: `data/scenarios/scenarios.json`, the 15 scripted scenarios]]
 
 ### 4.2 Synthetic demo farm
 
@@ -303,17 +315,6 @@ Following the Group 52 brief, Phase II will add simulated sensor feeds (pH, EC a
 [[table:contributions]]
 
 Each member's files, functions, design choices, challenge and resolution are described in `CONTRIBUTIONS.md` in the repository. The fourth registered member, Pradhumn Singh, did not take part in the assignment; the business rules and tools originally allocated to him were taken over by Kothalanka Suketh, and the scenario runner by Kanakala Vighnesh.
-
-### Individual contribution declaration
-
-We declare that the identified contributions are accurate, code and evaluation evidence are authentic, AI assistance is disclosed, and every member can explain and reproduce their own work.
-
-| Member | Registration no. | Owned source files / tasks | Commit IDs / evidence | Signature / date |
-|---|---|---|---|---|
-| Kothalanka Suketh | 2025aa05204 | `nlu/`, `responder.py`, `rules.py`, `tools.py`, `config.py`, `scripts/evaluate_nlu.py`, `data/eval/`, NLU and rules tests | 6171748, 170649b, 66a7427, 217fa8b, 5358b79 (PR #1); video 05:34-11:26 | Kothalanka Suketh, 11 December 2026 |
-| Kanakala Vighnesh | 2025ab05037 | `db.py`, `repository.py`, `seed.py`, `scripts/run_scenarios.py`, `data/scenarios/`, CI, repository tests | 724ee80, 51db035, d581bd5, e69a71f, 01f833d, 4e7c9c7, c25d5b8; video 02:07-05:34 | |
-| Mohammed Ateequddin (coordinator) | 2025ab05144 | `dialogue.py`, `app.py`, `cli.py`, `scripts/build_report.py`, report, evidence, dialogue tests | 6ece34a, 412525b, 44b2827, d28e727, 4e4f0ee, 5067c25; video 00:00-02:07, 11:26-15:06 | |
-| Pradhumn Singh | - | No contribution received | - | - |
 
 ### Individual contribution declaration
 
