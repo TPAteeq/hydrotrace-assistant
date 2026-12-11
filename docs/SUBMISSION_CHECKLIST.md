@@ -58,7 +58,7 @@ Warm the model up before recording (`python -m hydrotrace --once "is LET-0001 re
 
 | Segment | Who | Content |
 |---|---|---|
-| 0:00 to 2:00 | Suketh (coordinator) | Problem, users, repository structure, startup banner, the four-member situation |
+| 0:00 to 2:00 | Mohammed Ateequddin (coordinator) | Problem, users, repository structure, startup banner, the four-member situation |
 | 2:00 to 6:00 | Kanakala Vighnesh | Schema incl. treatments, `Repository.transaction()` savepoints, lineage trace (UC5), the audit-rollback challenge, run `tests/test_repository.py` and `scripts/run_scenarios.py` |
 | 6:00 to 12:00 | Kothalanka Suketh | Entity extraction and units, rule vs hybrid vs model-first parser live (show `parser=rule` on a canonical sentence and `llm:openai` on a paraphrase, then stop Ollama and show the fallback), run `scripts/evaluate_nlu.py`, the harvest gate with withholding (UC8), impact query (UC9), the number-parsing and accuracy challenges |
 | 12:00 to 17:00 | Mohammed Ateequddin | Frames, clarification and context (UC1, UC3), approvals (UC7), question-vs-write guard, the answer-or-new-request challenge, run `tests/test_dialogue.py`, report builder |

@@ -188,9 +188,9 @@ The tool handles one user at a time per SQLite file. That suits a CLI, not a sha
 
 | Member | Module |
 |---|---|
-| Kothalanka Suketh (coordinator) | Language layer and rules: `nlu/`, `responder.py`, `rules.py`, `tools.py`, `scripts/evaluate_nlu.py`, `data/eval/` |
+| Kothalanka Suketh | Language layer and rules: `nlu/`, `responder.py`, `rules.py`, `tools.py`, `scripts/evaluate_nlu.py`, `data/eval/` |
 | Kanakala Vighnesh | Data layer, scenarios and CI: `db.py`, `repository.py`, `seed.py`, `scripts/run_scenarios.py`, `data/scenarios/`, `.github/` |
-| Mohammed Ateequddin | Dialogue layer and report: `dialogue.py`, `app.py`, `cli.py`, `scripts/build_report.py`, `report/` |
+| Mohammed Ateequddin (coordinator) | Dialogue layer and report: `dialogue.py`, `app.py`, `cli.py`, `scripts/build_report.py`, `report/` |
 | Pradhumn Singh | No contribution received |
 
 See `CONTRIBUTIONS.md` for files, functions and commits, and `STREAM_LINK.txt` for the demo video.
