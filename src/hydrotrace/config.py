@@ -40,13 +40,13 @@ def get_settings() -> Settings:
     env = os.environ.get
     return Settings(
         db_path=env("HYDRO_DB_PATH", str(PROJECT_ROOT / "data" / "hydrotrace.db")),
-        nlu_backend=env("HYDRO_NLU_BACKEND", "rule").lower(),
+        nlu_backend=env("HYDRO_NLU_BACKEND", "hybrid").lower(),
         anthropic_api_key=env("ANTHROPIC_API_KEY", ""),
         anthropic_model=env("HYDRO_ANTHROPIC_MODEL", "claude-haiku-5-5"),
         openai_base_url=env("HYDRO_OPENAI_BASE_URL", "http://localhost:11434/v1"),
         openai_api_key=env("HYDRO_OPENAI_API_KEY", "ollama"),
-        openai_model=env("HYDRO_OPENAI_MODEL", "llama3.2:3b"),
-        llm_timeout_s=float(env("HYDRO_LLM_TIMEOUT", "20")),
+        openai_model=env("HYDRO_OPENAI_MODEL", "qwen2.5:3b"),
+        llm_timeout_s=float(env("HYDRO_LLM_TIMEOUT", "90")),
         label_printer_url=env("HYDRO_LABEL_PRINTER_URL", ""),
         log_path=env("HYDRO_LOG_PATH", str(PROJECT_ROOT / "logs" / "turns.jsonl")),
     )
