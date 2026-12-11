@@ -155,6 +155,61 @@ The code was also reviewed over several rounds with OpenAI's Codex CLI acting as
 
 `python scripts/build_report.py` rebuilds the report PDF from `report/report.md`, pulling every number from the evidence files.
 
+## Data layer, scenario runner and CI
+
+### Demo data (`seed.py`)
+
+`python -m hydrotrace --seed` resets the database and loads a synthetic demo farm: seed lots (one of them recalled), batches in several racks, a split batch, readings, an open root-rot issue, two harvests and one treatment (LET-0005, neem oil, 7-day withholding). `seed_demo(repo, today)` loads it into an existing repository, `reset_demo` wipes and reloads, and `python -m hydrotrace.seed [--db PATH]` does the same from the command line. Dates are relative to `today`, so the scenarios can pin the date and get the same result every run.
+
+### Scenario runner (`scripts/run_scenarios.py`)
+
+```bash
+python scripts/run_scenarios.py                      # 5 repeats, rule parser (default)
+python scripts/run_scenarios.py --repeats 1          # quick check, as CI runs it
+python scripts/run_scenarios.py --backend settings   # use HYDRO_NLU_BACKEND instead of the rule parser
+```
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--repeats N` | 5 | Replays the whole suite N times. A scenario passes only if it passed on every repeat; the extra repeats also give the latency samples. |
+| `--backend rule\|settings` | `rule` | `rule` forces the offline rule parser so results do not depend on a model. `settings` builds the parser from `.env` (hybrid or model-first, needs Ollama). |
+
+Each scenario runs on a fresh in-memory database seeded with the demo farm and the date pinned to 2026-12-10. After every turn the runner checks the status tags, the clarification slot that was asked for, and the text fragments the reply must contain. It flags any reply that says `[SUCCESS]` when no tool succeeded. After the last turn it runs SQL checks against the database. The exit code is 0 when every scenario passes and 1 otherwise, which is what CI relies on.
+
+Outputs (written under `evidence/`, created on first run):
+
+| File | Content |
+|---|---|
+| `evidence/scenario_results.md` / `.json` | Pass/fail table, false-success count, latency p50/p95/max, and the failure reasons |
+| `evidence/transcripts/<ID>.md` | Full conversation per scenario, with intent, status tags and parser for each turn |
+
+**Adding a scenario.** Append an object to `data/scenarios/scenarios.json`:
+
+```json
+{
+  "id": "UC10", "type": "scenario", "title": "Short title", "goal": "What it proves",
+  "turns": [
+    {"user": "pH 7.4 on LET-0001", "status": ["SUCCESS"], "contains": ["LET-0001"]},
+    {"user": "dosed it", "asked": "product", "status": []}
+  ],
+  "checks": [{"sql": "SELECT COUNT(*) FROM observations WHERE batch_id='LET-0001'", "equals": 3}]
+}
+```
+
+`status` is the list of status tags the turn must produce (`SUCCESS`, `BLOCKED`, `FAILED`, `SIMULATED`, `PENDING_APPROVAL`; `[]` for a turn that only asks a question). `asked` (optional) is the slot the assistant must ask for. `contains` (optional) lists fragments that must appear in the reply. `checks` (optional) are `SELECT` statements whose first value must equal `equals`.
+
+### Data-layer tests
+
+```bash
+python -m pytest tests/test_repository.py -v
+```
+
+These cover the schema constraints, lineage (including a cycle guard), the flagged-observation query, input validation, and the savepoint transactions with injected failures (audit insert fails, `RELEASE` fails, `COMMIT` fails). Each failure must leave the database unchanged and the connection usable.
+
+### Continuous integration (`.github/workflows/ci.yml`)
+
+On every push and pull request, on Ubuntu 24.04 with Python 3.9 and 3.12, CI runs `pip install -r requirements.txt`, `python -m pytest`, `python scripts/run_scenarios.py --repeats 1` and `python scripts/evaluate_nlu.py --backends rule`. The live Ollama test skips itself there, so everything runs offline. The runner is pinned because `ubuntu-latest` no longer provides Python 3.9.
+
 ## Repository layout
 
 ```
