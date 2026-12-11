@@ -16,7 +16,7 @@
     },
     {
       "name": "Kanakala Vighnesh",
-      "reg": "[Reg no.]",
+      "reg": "2025ab05037",
       "role": "Data layer, lineage, acceptance scenarios and CI",
       "module": "db.py, repository.py, seed.py, run_scenarios.py, scenarios.json, ci.yml",
       "timestamp": "[mm:ss-mm:ss]",
