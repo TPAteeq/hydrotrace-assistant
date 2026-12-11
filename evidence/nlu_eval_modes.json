@@ -31,9 +31,9 @@
         "withholding_days": 2,
         "window_days": 3
       },
-      "latency_ms_p50": 0.358,
-      "latency_ms_p90": 0.495,
-      "latency_ms_max": 3.831,
+      "latency_ms_p50": 0.18,
+      "latency_ms_p90": 0.259,
+      "latency_ms_max": 2.265,
       "llm_calls": 0,
       "errors": [
         [
@@ -206,9 +206,9 @@
         "withholding_days": 1,
         "window_days": 2
       },
-      "latency_ms_p50": 0.396,
-      "latency_ms_p90": 0.522,
-      "latency_ms_max": 0.546,
+      "latency_ms_p50": 0.237,
+      "latency_ms_p90": 0.302,
+      "latency_ms_max": 0.326,
       "llm_calls": 0,
       "errors": [
         [
@@ -441,9 +441,9 @@
         "withholding_days": 2,
         "window_days": 3
       },
-      "latency_ms_p50": 0.621,
-      "latency_ms_p90": 1.121,
-      "latency_ms_max": 8478.441,
+      "latency_ms_p50": 0.377,
+      "latency_ms_p90": 1.037,
+      "latency_ms_max": 399.847,
       "llm_calls": 1,
       "errors": [
         [
@@ -594,14 +594,15 @@
       "dataset": "paraphrases",
       "parser": "hybrid:openai",
       "sources": {
-        "llm:openai(over-rule)": 8,
+        "llm:openai(over-rule)": 7,
         "llm:openai": 5,
-        "rule": 11
+        "rule": 11,
+        "rule-fallback": 1
       },
       "utterances": 24,
-      "correct": 20,
-      "intent_accuracy": 0.8333,
-      "macro_f1": 0.7847,
+      "correct": 19,
+      "intent_accuracy": 0.7917,
+      "macro_f1": 0.7097,
       "slot_accuracy": {
         "batch_id": 1.0,
         "seed_lot": 1.0,
@@ -618,9 +619,9 @@
         "withholding_days": 1,
         "window_days": 2
       },
-      "latency_ms_p50": 4548.906,
-      "latency_ms_p90": 13140.83,
-      "latency_ms_max": 17416.655,
+      "latency_ms_p50": 344.265,
+      "latency_ms_p90": 1110.25,
+      "latency_ms_max": 1555.782,
       "llm_calls": 13,
       "errors": [
         [
@@ -628,6 +629,12 @@
           "resolve_issue",
           "log_observation",
           "rule"
+        ],
+        [
+          "get a label out for H-LET-0004-01",
+          "print_label",
+          "trace_lineage",
+          "rule-fallback"
         ],
         [
           "any readings gone bad in the past week?",
@@ -722,9 +729,9 @@
         {
           "intent": "print_label",
           "support": 1,
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
         },
         {
           "intent": "record_harvest",
@@ -757,9 +764,9 @@
         {
           "intent": "trace_lineage",
           "support": 2,
-          "precision": 1.0,
+          "precision": 0.6667,
           "recall": 1.0,
-          "f1": 1.0
+          "f1": 0.8
         }
       ]
     },
@@ -768,15 +775,15 @@
       "dataset": "canonical",
       "parser": "llm:openai",
       "sources": {
-        "llm:openai(over-rule)": 9,
-        "llm:openai": 52,
+        "llm:openai(over-rule)": 8,
+        "llm:openai": 53,
         "rule-fallback": 1,
         "rule(llm-unsure)": 4
       },
       "utterances": 66,
-      "correct": 58,
-      "intent_accuracy": 0.8788,
-      "macro_f1": 0.9033,
+      "correct": 59,
+      "intent_accuracy": 0.8939,
+      "macro_f1": 0.9075,
       "slot_accuracy": {
         "batch_id": 1.0,
         "seed_lot": 1.0,
@@ -795,9 +802,9 @@
         "withholding_days": 2,
         "window_days": 3
       },
-      "latency_ms_p50": 9745.972,
-      "latency_ms_p90": 19471.31,
-      "latency_ms_max": 28318.771,
+      "latency_ms_p50": 680.863,
+      "latency_ms_p90": 1081.801,
+      "latency_ms_max": 1607.239,
       "llm_calls": 66,
       "errors": [
         [
@@ -808,12 +815,6 @@
         ],
         [
           "latest readings for SPI-0001",
-          "batch_status",
-          "log_observation",
-          "llm:openai(over-rule)"
-        ],
-        [
-          "LET-0001?",
           "batch_status",
           "log_observation",
           "llm:openai(over-rule)"
@@ -839,7 +840,7 @@
         [
           "transplant LET-0004 into rack F1 and rack F2",
           "split_batch",
-          "log_observation",
+          "register_batch",
           "llm:openai(over-rule)"
         ],
         [
@@ -853,9 +854,9 @@
         {
           "intent": "batch_status",
           "support": 6,
-          "precision": 0.75,
-          "recall": 0.5,
-          "f1": 0.6
+          "precision": 0.8,
+          "recall": 0.6667,
+          "f1": 0.7273
         },
         {
           "intent": "confirm",
@@ -916,9 +917,9 @@
         {
           "intent": "log_observation",
           "support": 11,
-          "precision": 0.6875,
+          "precision": 0.7857,
           "recall": 1.0,
-          "f1": 0.8148
+          "f1": 0.88
         },
         {
           "intent": "log_treatment",
@@ -951,9 +952,9 @@
         {
           "intent": "register_batch",
           "support": 4,
-          "precision": 1.0,
+          "precision": 0.8,
           "recall": 1.0,
-          "f1": 1.0
+          "f1": 0.8889
         },
         {
           "intent": "resolve_issue",
@@ -990,13 +991,14 @@
       "dataset": "paraphrases",
       "parser": "llm:openai",
       "sources": {
-        "llm:openai(over-rule)": 12,
-        "llm:openai": 12
+        "llm:openai(over-rule)": 11,
+        "llm:openai": 12,
+        "rule-fallback": 1
       },
       "utterances": 24,
-      "correct": 22,
-      "intent_accuracy": 0.9167,
-      "macro_f1": 0.9042,
+      "correct": 21,
+      "intent_accuracy": 0.875,
+      "macro_f1": 0.8292,
       "slot_accuracy": {
         "batch_id": 1.0,
         "seed_lot": 1.0,
@@ -1013,11 +1015,17 @@
         "withholding_days": 1,
         "window_days": 2
       },
-      "latency_ms_p50": 6869.618,
-      "latency_ms_p90": 10398.034,
-      "latency_ms_max": 12458.852,
+      "latency_ms_p50": 710.467,
+      "latency_ms_p90": 1043.177,
+      "latency_ms_max": 1772.607,
       "llm_calls": 24,
       "errors": [
+        [
+          "get a label out for H-LET-0004-01",
+          "print_label",
+          "trace_lineage",
+          "rule-fallback"
+        ],
         [
           "yep go for it",
           "confirm",
@@ -1105,9 +1113,9 @@
         {
           "intent": "print_label",
           "support": 1,
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
         },
         {
           "intent": "record_harvest",
@@ -1140,9 +1148,9 @@
         {
           "intent": "trace_lineage",
           "support": 2,
-          "precision": 1.0,
+          "precision": 0.6667,
           "recall": 1.0,
-          "f1": 1.0
+          "f1": 0.8
         }
       ]
     }

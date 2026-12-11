@@ -133,23 +133,23 @@ python scripts/evaluate_nlu.py --backends rule,hybrid,openai   # all three modes
 
 `run_scenarios.py` replays each conversation on a fresh in-memory database, checks the reply text, the status tags and the database afterwards, and writes a transcript per scenario to `evidence/transcripts/`. `evaluate_nlu.py` scores intent accuracy, macro F1, slot exact-match and latency on two labelled sets: 66 canonical utterances written with the patterns, and 24 paraphrases written to be unlike them.
 
-Current results (Python 3.14, CPU-only Ollama, date pinned to 2026-12-10):
+Current results (Python 3.9, Ollama on an Apple Silicon laptop, date pinned to 2026-12-10):
 
 | Check | Result |
 |---|---|
-| `python -m pytest` | 237 offline tests pass; the live Ollama test passes when the model is reachable |
+| `python -m pytest` | 248 offline tests pass; the live Ollama test passes when the model is reachable |
 | Scenarios | 15 of 15 pass on all five repeats, 0 false success claims |
 | Rule parser, canonical set | 65 of 66 intents (98.5%), macro F1 0.993, batch IDs 100% (`evidence/nlu_eval.md`) |
 
 | NLU mode | Canonical (66): intent acc | Paraphrases (24): intent acc | p50 latency on paraphrases | Model calls (66 + 24) |
 |---|---|---|---|---|
 | `rule` | 0.985 | 0.417 | 0 ms | 0 |
-| `hybrid` (default) | 0.985 | 0.833 | 4.5 s | 1 + 13 |
-| `openai` (model-first) | 0.879 | 0.917 | 6.9 s | 66 + 24 |
+| `hybrid` (default) | 0.985 | 0.792 | 0.34 s | 1 + 13 |
+| `openai` (model-first) | 0.894 | 0.875 | 0.71 s | 66 + 24 |
 
 Full tables, per-mode sources and every misclassified sentence are in `evidence/nlu_eval_modes.md`.
 
-The three-mode table is the argument for the hybrid design: the hybrid keeps the rule parser's result on the canonical set, doubles the paraphrases understood, and calls the model on 14 of 90 messages. Model-first catches two more paraphrases but waits on the model for every turn and drops to 0.879 on the canonical set, because the small model occasionally relabels an exact phrasing ("LET-0001?" became a reading). A 3B model on a CPU is not fully deterministic between runs even at temperature 0, so the paraphrase figures move by a sentence or two from run to run.
+The three-mode table is the argument for the hybrid design: the hybrid keeps the rule parser's result on the canonical set, understands 19 of the 24 paraphrases where the rules alone get 10, and calls the model on 14 of 90 messages. Model-first catches two more paraphrases but waits on the model for every turn and drops to 0.894 on the canonical set, because the small model occasionally relabels an exact phrasing ("latest readings for SPI-0001" became a new reading). A 3B model on a CPU is not fully deterministic between runs even at temperature 0, so the paraphrase figures move by a sentence or two from run to run. An earlier run on a slower CPU-only machine scored 0.833 (hybrid) and 0.917 (model-first) on the paraphrases, with p50 latencies of 4.5 s and 6.9 s.
 
 The code was also reviewed over several rounds with OpenAI's Codex CLI acting as an independent reviewer. Every defect it reproduced has a regression test in `tests/`; the review outputs are in `evidence/code_review/`.
 

@@ -26,8 +26,8 @@
     "window_days": 3
   },
   "latency_ms_p50": 0.18,
-  "latency_ms_p90": 0.254,
-  "latency_ms_max": 2.291,
+  "latency_ms_p90": 0.259,
+  "latency_ms_max": 2.265,
   "llm_calls": 0,
   "errors": [
     [

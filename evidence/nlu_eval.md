@@ -36,7 +36,7 @@ Intent accuracy: **98.5%** (65/66). Macro F1: **0.993**.
 | withholding_days | 2 | 100.0% |
 | window_days | 3 | 100.0% |
 
-Parse latency: p50 0.180 ms, max 2.291 ms.
+Parse latency: p50 0.180 ms, max 2.265 ms.
 
 ## Misclassified utterances
 

@@ -4,21 +4,21 @@ Rule parser, hybrid (rules first, model only when the rules are unsure) and mode
 
 | Backend | Dataset | N | Intent acc | Macro F1 | batch_id slot | Latency p50 | p90 | max | LLM calls |
 |---|---|---|---|---|---|---|---|---|---|
-| rule | canonical | 66 | 0.985 | 0.993 | 1.00 | 0 ms | 0 ms | 4 ms | 0 |
-| rule | paraphrases | 24 | 0.417 | 0.361 | 1.00 | 0 ms | 1 ms | 1 ms | 0 |
-| hybrid | canonical | 66 | 0.985 | 0.993 | 1.00 | 1 ms | 1 ms | 8478 ms | 1 |
-| hybrid | paraphrases | 24 | 0.833 | 0.785 | 1.00 | 4549 ms | 13141 ms | 17417 ms | 13 |
-| openai | canonical | 66 | 0.879 | 0.903 | 1.00 | 9746 ms | 19471 ms | 28319 ms | 66 |
-| openai | paraphrases | 24 | 0.917 | 0.904 | 1.00 | 6870 ms | 10398 ms | 12459 ms | 24 |
+| rule | canonical | 66 | 0.985 | 0.993 | 1.00 | 0 ms | 0 ms | 2 ms | 0 |
+| rule | paraphrases | 24 | 0.417 | 0.361 | 1.00 | 0 ms | 0 ms | 0 ms | 0 |
+| hybrid | canonical | 66 | 0.985 | 0.993 | 1.00 | 0 ms | 1 ms | 400 ms | 1 |
+| hybrid | paraphrases | 24 | 0.792 | 0.710 | 1.00 | 344 ms | 1110 ms | 1556 ms | 13 |
+| openai | canonical | 66 | 0.894 | 0.907 | 1.00 | 681 ms | 1082 ms | 1607 ms | 66 |
+| openai | paraphrases | 24 | 0.875 | 0.829 | 1.00 | 710 ms | 1043 ms | 1773 ms | 24 |
 
 Parser sources per run (how often each path decided):
 
 - rule / canonical: rule 66
 - rule / paraphrases: rule 24
 - hybrid / canonical: llm:openai 1, rule 65
-- hybrid / paraphrases: llm:openai 5, llm:openai(over-rule) 8, rule 11
-- openai / canonical: llm:openai 52, llm:openai(over-rule) 9, rule(llm-unsure) 4, rule-fallback 1
-- openai / paraphrases: llm:openai 12, llm:openai(over-rule) 12
+- hybrid / paraphrases: llm:openai 5, llm:openai(over-rule) 7, rule 11, rule-fallback 1
+- openai / canonical: llm:openai 53, llm:openai(over-rule) 8, rule(llm-unsure) 4, rule-fallback 1
+- openai / paraphrases: llm:openai 12, llm:openai(over-rule) 11, rule-fallback 1
 
 ## Misclassified: rule / canonical
 
@@ -56,6 +56,7 @@ Parser sources per run (how often each path decided):
 | Utterance | Expected | Predicted | Source |
 |---|---|---|---|
 | the root rot on BAS-0001 is sorted, we swapped the reservoir | resolve_issue | log_observation | rule |
+| get a label out for H-LET-0004-01 | print_label | trace_lineage | rule-fallback |
 | any readings gone bad in the past week? | impact_query | batch_status | rule |
 | which racks had EC trouble over the last 14 days | impact_query | batch_status | rule |
 | yep go for it | confirm | unknown | llm:openai |
@@ -66,16 +67,16 @@ Parser sources per run (how often each path decided):
 |---|---|---|---|
 | H-LET-0004-01 | trace_lineage | log_observation | llm:openai(over-rule) |
 | latest readings for SPI-0001 | batch_status | log_observation | llm:openai(over-rule) |
-| LET-0001? | batch_status | log_observation | llm:openai(over-rule) |
 | what's the last EC on it | batch_status | log_observation | llm:openai(over-rule) |
 | which batches are on hold right now | list_batches | batch_status | llm:openai(over-rule) |
 | treated the aphids with neem oil | resolve_issue | log_treatment | llm:openai(over-rule) |
-| transplant LET-0004 into rack F1 and rack F2 | split_batch | log_observation | llm:openai(over-rule) |
+| transplant LET-0004 into rack F1 and rack F2 | split_batch | register_batch | llm:openai(over-rule) |
 | alert QA that BAS-0002 was discarded | notify | discard_batch | llm:openai(over-rule) |
 
 ## Misclassified: openai / paraphrases
 
 | Utterance | Expected | Predicted | Source |
 |---|---|---|---|
+| get a label out for H-LET-0004-01 | print_label | trace_lineage | rule-fallback |
 | yep go for it | confirm | unknown | llm:openai |
 | how is the kale doing | batch_status | harvest_readiness | llm:openai(over-rule) |
